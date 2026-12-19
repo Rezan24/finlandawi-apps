@@ -1,0 +1,32 @@
+name: unzip-upload
+on:
+  push:
+    paths:
+      - finlandawi-apps-upload.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip preserving paths
+        run: |
+          set -e
+          rm -rf _extract
+          mkdir _extract
+          unzip -o finlandawi-apps-upload.zip -d _extract
+          rm -rf _extract/__MACOSX
+          if [ -d _extract/kids ] || [ -d _extract/guide ]; then
+            cp -a _extract/. .
+          else
+            for d in _extract/*/; do cp -a "$d". .; done
+          fi
+          rm -rf _extract finlandawi-apps-upload.zip .github/workflows/unzip.yml
+          find kids guide -type f | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add kids app and guide audio files"
+          git push
