@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="تطبيق الأطفال فنلنداوي: حروف عربية وكلمات فنلندية بالنطق الصحيح وأرقام وألعاب هادئة وقصص قصيرة للأطفال العرب في فنلندا، بالعربية والإنجليزية.">
+<meta name="application-name" content="FINLANDawi Kids">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فنلنداوي أطفال">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b8a7d">
+<link rel="icon" href="assets/978bffcd9a80.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/978bffcd9a80.webp">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FINLANDawi">
+<meta property="og:title" content="تطبيق الأطفال فنلنداوي">
+<meta property="og:description" content="حروف عربية وكلمات فنلندية بالنطق الصحيح وأرقام وألعاب هادئة وقصص قصيرة للأطفال العرب في فنلندا.">
+<meta property="og:image" content="assets/5ff4479e7af4.webp">
+<title>تطبيق الأطفال فنلنداوي | FINLANDawi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef5f9; --card:#ffffff; --ink:#22364a; --muted:#5b7186; --line:#d8e6ef;
+  --teal:#1b8a7d; --teal-soft:#dff2ee; --coral:#e8734a; --coral-soft:#fdeadd;
+  --mustard:#e3a008; --mustard-soft:#fdf0d3; --violet:#7a6fc0; --violet-soft:#eae7fa;
+  --sky:#3d8bc2; --sky-soft:#e0eef8; --pink:#d66a92; --pink-soft:#fae6ee;
+  --green:#5da24a; --green-soft:#e6f2df; --shadow:0 4px 18px rgba(34,54,74,.10);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1c2b; --card:#1a2c40; --ink:#eaf2f8; --muted:#a9bfd2; --line:#2c435c;
+    --teal-soft:#173d38; --coral-soft:#42281d; --mustard-soft:#40351a; --violet-soft:#2d2a4d;
+    --sky-soft:#1d3549; --pink-soft:#402634; --green-soft:#24381f; --shadow:0 4px 18px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Baloo Bhaijaan 2","Nunito",system-ui,sans-serif;font-size:18px;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+[dir="ltr"] body, html[lang="en"] body{font-family:"Nunito","Baloo Bhaijaan 2",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:56px;min-width:56px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:14px}
+.wrap{max-width:880px;margin:0 auto;padding:14px 16px 40px}
+.topbar{display:flex;align-items:center;gap:10px;padding:6px 0 12px}
+.topbar .spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:2px solid var(--line);
+  border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;box-shadow:var(--shadow)}
+.pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.icon-btn{width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;font-size:24px;box-shadow:var(--shadow)}
+.hero{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.hero img{display:block;width:100%;height:230px;object-fit:cover;object-position:center 58%}
+@media(min-width:700px){.hero img{height:320px}}
+.hero-text{padding:18px 22px 20px;text-align:center}
+.hero-text h1{margin:0;font-size:32px;line-height:1.3}
+.hero-text p{margin:6px 0 0;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.nav-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 14px 16px;
+  text-align:center;border:3px solid transparent;transition:transform .25s ease,border-color .25s ease;width:100%}
+.nav-card:hover{border-color:var(--line)}
+.nav-card .big{font-size:52px;line-height:1.15;display:block}
+.nav-card b{display:block;font-size:21px;margin-top:6px}
+.nav-card small{color:var(--muted);font-weight:700;font-size:14.5px}
+.nav-card.calm{grid-column:1/-1;background:var(--violet-soft)}
+@media(min-width:700px){.nav-card.calm{grid-column:auto}}
+.view{display:none}
+.view.active{display:block}
+.view-head{display:flex;align-items:flex-start;gap:12px;margin:4px 0 16px}
+.view-head>div{flex:1;min-width:0;text-align:start}
+.back-btn{flex:0 0 auto}
+.view-head h2{margin:0;font-size:28px}
+.view-head p{margin:0;color:var(--muted);font-weight:700}
+.back-btn{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 20px;
+  font-weight:800;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:8px}
+.detail{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:22px;text-align:center;margin-bottom:18px}
+.detail .huge{font-size:96px;line-height:1.15;font-weight:800}
+.detail .pic{font-size:84px;line-height:1.2}
+.detail .word{font-size:34px;font-weight:800}
+.detail .sub{color:var(--muted);font-weight:700;font-size:18px}
+.play-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.play-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:10px 26px;
+  font-weight:800;font-size:19px;color:#fff;background:var(--teal);box-shadow:var(--shadow)}
+.play-btn.alt{background:var(--sky)}
+.play-btn:active{transform:scale(.97)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px}
+.tile{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 6px 10px;text-align:center;
+  border:3px solid transparent;transition:border-color .2s ease;width:100%}
+.tile .glyph{font-size:44px;font-weight:800;line-height:1.2;display:block}
+.tile .pic{font-size:40px;line-height:1.2;display:block}
+.tile small{font-weight:800;color:var(--muted);font-size:14px;display:block;overflow-wrap:anywhere;line-height:1.35}
+.tile.sel{border-color:var(--teal)}
+.dots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px;max-width:340px;margin-inline:auto}
+.dots i{width:20px;height:20px;border-radius:50%;background:var(--mustard);display:block}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 22px;font-weight:800;box-shadow:var(--shadow)}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:700px){.mem-grid{grid-template-columns:repeat(4,1fr)}}
+.mem-grid.gentle{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.mem-grid.gentle{grid-template-columns:repeat(2,1fr)}}
+.mem-card{aspect-ratio:1/1.08;border-radius:20px;background:var(--sky-soft);border:3px solid var(--line);
+  font-size:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:background .3s ease,border-color .3s ease;width:100%;padding:6px}
+.mem-card small{font-size:15px;font-weight:800;color:var(--muted)}
+.mem-card .back-mark{font-size:40px;color:var(--sky)}
+.mem-card.open{background:var(--card)}
+.mem-card.matched{background:var(--green-soft);border-color:var(--green)}
+.blob{width:56px;height:56px;border-radius:50%;display:block;border:3px solid rgba(0,0,0,.08)}
+.shape-svg{width:58px;height:58px}
+.status{text-align:center;font-weight:800;font-size:20px;min-height:34px;margin:14px 0 4px}
+.palette{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.swatch{width:58px;height:58px;border-radius:50%;border:4px solid var(--card);box-shadow:0 0 0 2px var(--line);padding:0}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink)}
+.canvas-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:14px}
+.canvas-card svg{display:block;width:100%;height:auto}
+.region{fill:#ffffff;stroke:#33475e;stroke-width:5;stroke-linejoin:round;cursor:pointer}
+.region-thin{fill:#ffffff;stroke:#33475e;stroke-width:4;stroke-linejoin:round;cursor:pointer}
+.story-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+.story-card img{display:block;width:100%;height:260px;object-fit:cover}
+@media(min-width:700px){.story-card img{height:340px}}
+.story-body{padding:22px;text-align:center}
+.story-body p{font-size:23px;font-weight:700;margin:0;line-height:1.7}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.page-dots{display:flex;gap:8px}
+.page-dots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}
+.page-dots i.on{background:var(--teal)}
+.calm-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:24px 20px;text-align:center;margin-bottom:18px}
+.calm-card h3{margin:0 0 4px;font-size:24px}
+.calm-card p{margin:0 0 14px;color:var(--muted);font-weight:700}
+.breath-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.breath-circle{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe3f5,#7fb8dd);
+  display:flex;align-items:center;justify-content:center;font-size:56px;transition:transform 4s ease-in-out}
+@media(prefers-color-scheme:dark){.breath-circle{background:radial-gradient(circle at 35% 35%,#3d6a8f,#274b66)}}
+.breath-phase{font-size:26px;font-weight:800;min-height:40px}
+.ring-wrap{position:relative;width:190px;height:190px;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:14}
+.ring-fg{fill:none;stroke:var(--violet);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center .t{font-size:34px;font-weight:800;direction:ltr}
+.ring-center small{color:var(--muted);font-weight:800}
+footer{margin-top:34px;text-align:center;color:var(--muted);font-weight:700;font-size:15.5px}
+footer a{color:var(--teal);font-weight:800;display:inline-block;padding:10px 8px;min-height:44px}
+.parent-note{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-top:22px}
+.parent-note h3{margin:0 0 6px;font-size:19px}
+.parent-note p{margin:0;color:var(--muted);font-weight:600;font-size:16px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* --- new games, activities, stories --- */
+#gameChips .chip{padding:6px 15px;font-size:16.5px}
+.game-area{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:22px;text-align:center}
+.game-prompt{font-size:24px;font-weight:800;margin:0 0 16px;line-height:1.5}
+.count-stage{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:56px;line-height:1.2;margin:8px auto 18px;max-width:460px}
+.opt-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.opt-btn{background:var(--sky-soft);border:3px solid var(--line);border-radius:20px;padding:12px 26px;font-size:26px;font-weight:800;min-width:84px}
+.opt-btn.correct{background:var(--green-soft);border-color:var(--green)}
+.opt-btn.tryagain{background:var(--mustard-soft);border-color:var(--mustard)}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto}
+@media(min-width:700px){.pick-grid{grid-template-columns:repeat(4,1fr)}}
+.pick-btn{background:var(--sky-soft);border:3px solid var(--line);border-radius:20px;font-size:52px;padding:14px 4px;line-height:1.25;width:100%}
+.pick-btn small{display:block;font-size:16px;font-weight:800;color:var(--muted)}
+.pick-btn.correct{background:var(--green-soft);border-color:var(--green)}
+.pick-btn.tryagain{background:var(--mustard-soft);border-color:var(--mustard)}
+.pick-btn.sel{border-color:var(--violet);background:var(--violet-soft)}
+.puzzle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:360px;margin:0 auto}
+.puzzle-tile{aspect-ratio:1;border-radius:20px;border:3px solid var(--line);font-size:64px;display:flex;align-items:center;justify-content:center;width:100%}
+.puzzle-tile.sel{border-color:var(--violet);outline:3px solid var(--violet-soft)}
+.trace-wrap{background:#fff;border-radius:24px;border:3px solid var(--line);overflow:hidden;max-width:520px;margin:0 auto}
+.trace-wrap canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.face-svg{width:84px;height:84px}
+.feedback{min-height:36px;font-weight:800;font-size:21px;margin:14px 0 0}
+.story-lib{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+@media(min-width:700px){.story-lib{grid-template-columns:1fr 1fr 1fr}}
+.story-tile{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;text-align:center;padding:0 0 14px;border:3px solid transparent;width:100%}
+.story-tile.sel{border-color:var(--teal)}
+.story-tile svg,.story-tile img{display:block;width:100%;height:110px;object-fit:cover}
+.story-tile b{display:block;font-size:19px;margin-top:10px;padding:0 8px;line-height:1.4}
+.story-tile small{color:var(--muted);font-weight:700}
+.story-scene svg{display:block;width:100%;height:260px}
+@media(min-width:700px){.story-scene svg{height:340px}}
+.act-card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:24px 20px;text-align:center;margin-bottom:18px}
+.act-card h3{margin:0 0 4px;font-size:24px}
+.act-card p{margin:0 0 14px;color:var(--muted);font-weight:700}
+.routine-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:0 auto}
+@media(min-width:700px){.routine-grid{grid-template-columns:repeat(3,1fr)}}
+.thermo{display:flex;flex-direction:column;gap:8px;max-width:420px;margin:0 auto}
+.thermo-btn{border-radius:18px;border:3px solid transparent;font-size:20px;font-weight:800;padding:12px;color:#22364a;width:100%}
+.thermo-btn.sel{border-color:var(--ink)}
+.move-big{font-size:88px;line-height:1.2}
+.move-name{font-size:28px;font-weight:800}
+
+body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <button class="pill" id="langToggle" type="button">English</button>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="motionToggle" type="button" aria-pressed="true" title="">🦋</button>
+    <button class="icon-btn" id="soundToggle" type="button" aria-pressed="true" title="">🔊</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <img src="assets/5ff4479e7af4.webp" alt="" id="heroImg">
+      <div class="hero-text">
+        <h1 data-i18n="hello"></h1>
+        <p data-i18n="helloSub"></p>
+      </div>
+    </div>
+    <div class="grid" id="homeGrid"></div>
+    <div class="parent-note">
+      <h3 data-i18n="parentTitle"></h3>
+      <p data-i18n="parentText"></p>
+    </div>
+  </section>
+
+  <!-- ARABIC LETTERS -->
+  <section class="view" id="view-arabic">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="arabicTitle"></h2><p data-i18n="arabicSub"></p></div>
+    </div>
+    <div class="detail" id="arabicDetail"></div>
+    <div class="tiles" id="arabicTiles"></div>
+  </section>
+
+  <!-- FINNISH -->
+  <section class="view" id="view-finnish">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="finnishTitle"></h2><p data-i18n="finnishSub"></p></div>
+    </div>
+    <div class="detail" id="finnishDetail"></div>
+    <div class="tiles" id="finnishTiles" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))"></div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="view" id="view-numbers">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="numbersTitle"></h2><p data-i18n="numbersSub"></p></div>
+    </div>
+    <div class="detail" id="numberDetail"></div>
+    <div class="tiles" id="numberTiles"></div>
+  </section>
+
+  <!-- MEMORY -->
+  <section class="view" id="view-memory">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="memoryTitle"></h2><p data-i18n="memorySub"></p></div>
+    </div>
+    <div class="chips" id="memoryChips"></div>
+    <div class="mem-grid" id="memoryGrid"></div>
+    <p class="status" id="memoryStatus" aria-live="polite"></p>
+    <div class="play-row"><button class="play-btn alt" id="memoryAgain" type="button"></button></div>
+  </section>
+
+  <!-- COLORING -->
+  <section class="view" id="view-coloring">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="coloringTitle"></h2><p data-i18n="coloringSub"></p></div>
+    </div>
+    <div class="chips" id="sceneChips"></div>
+    <div class="canvas-card" id="canvasCard"></div>
+    <div class="palette" id="palette" role="group"></div>
+    <div class="play-row">
+      <button class="play-btn alt" id="clearColors" type="button"></button>
+      <button class="play-btn" id="saveColors" type="button"></button>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="view" id="view-story">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="storiesTitle"></h2><p data-i18n="storiesSub"></p></div>
+    </div>
+    <div class="story-lib" id="storyLib"></div>
+    <div class="story-card">
+      <div class="story-scene" id="storyScene"></div>
+      <div class="story-body">
+        <h3 id="storyName" style="margin:0 0 8px;font-size:26px"></h3>
+        <p id="storyText"></p>
+      </div>
+    </div>
+    <div class="story-nav">
+      <button class="back-btn" id="storyPrev" type="button"></button>
+      <div class="page-dots" id="storyDots"></div>
+      <button class="back-btn" id="storyNext" type="button"></button>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="view" id="view-games">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="gamesTitle"></h2><p data-i18n="gamesSub"></p></div>
+    </div>
+    <div class="chips" id="gameChips"></div>
+    <div class="game-area" id="gameArea"></div>
+    <div class="play-row"><button class="play-btn alt" id="gameAgain" type="button"></button></div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section class="view" id="view-activities">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="actTitle"></h2><p data-i18n="actSub"></p></div>
+    </div>
+    <div class="act-card">
+      <h3 data-i18n="routineTitle"></h3><p data-i18n="routineSub"></p>
+      <div class="routine-grid" id="routineGrid"></div>
+      <p class="feedback" id="routineStatus" aria-live="polite"></p>
+      <div class="play-row"><button class="play-btn alt" id="routineAgain" type="button"></button></div>
+    </div>
+    <div class="act-card">
+      <h3 data-i18n="feelTitle"></h3><p data-i18n="feelSub"></p>
+      <div class="thermo" id="thermoBox"></div>
+      <p class="feedback" id="feelStatus" aria-live="polite"></p>
+    </div>
+    <div class="act-card">
+      <h3 data-i18n="moveTitle"></h3><p data-i18n="moveSub"></p>
+      <div class="move-big" id="moveIcon" aria-hidden="true">🌿</div>
+      <div class="move-name" id="moveName"></div>
+      <p id="moveDesc"></p>
+      <div class="play-row"><button class="play-btn" id="moveNext" type="button"></button></div>
+    </div>
+  </section>
+
+  <!-- CALM CORNER -->
+  <section class="view" id="view-calm">
+    <div class="view-head">
+      <button class="back-btn" data-back type="button">🏠 <span data-i18n="back"></span></button>
+      <div><h2 data-i18n="calmTitle"></h2><p data-i18n="calmSub"></p></div>
+    </div>
+
+    <div class="calm-card">
+      <h3 data-i18n="breathTitle"></h3>
+      <p data-i18n="breathSub"></p>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breathCircle">🌙</div>
+        <div class="breath-phase" id="breathPhase" aria-live="polite"></div>
+        <button class="play-btn" id="breathBtn" type="button"></button>
+      </div>
+    </div>
+
+    <div class="calm-card">
+      <h3 data-i18n="focusTitle"></h3>
+      <p data-i18n="focusSub"></p>
+      <div class="chips" id="focusChips" style="justify-content:center"></div>
+      <div class="ring-wrap">
+        <svg width="190" height="190" viewBox="0 0 190 190">
+          <circle class="ring-bg" cx="95" cy="95" r="82"></circle>
+          <circle class="ring-fg" id="ringFg" cx="95" cy="95" r="82"></circle>
+        </svg>
+        <div class="ring-center"><span class="t" id="focusTime">1:00</span><small data-i18n="focusLabel"></small></div>
+      </div>
+      <p class="status" id="focusStatus" aria-live="polite"></p>
+      <div class="play-row">
+        <button class="play-btn" id="focusBtn" type="button"></button>
+        <button class="play-btn alt" id="focusReset" type="button"></button>
+      </div>
+    </div>
+
+    <div class="calm-card">
+      <h3 data-i18n="gentleTitle"></h3>
+      <p data-i18n="gentleSub"></p>
+      <div class="mem-grid gentle" id="gentleGrid"></div>
+      <p class="status" id="gentleStatus" aria-live="polite"></p>
+      <div class="play-row"><button class="play-btn alt" id="gentleAgain" type="button"></button></div>
+    </div>
+  </section>
+
+  <footer>
+    <div data-i18n="footerText"></div>
+    <a href="https://finlandawi.fi" target="_blank" rel="noopener" data-i18n="footerLink"></a>
+  </footer>
+</div>
+<audio id="player" preload="none" playsinline></audio>
+<script>
+"use strict";
+var STR = {
+  ar: {
+    hello:"مرحبًا يا صديقي! 🌿", helloSub:"العب وتعلّم العربية والفنلندية مع نورا والثعلب",
+    back:"رجوع", soundOn:"الصوت يعمل", soundOff:"الصوت متوقف",
+    motionOn:"الحركة الهادئة تعمل", motionOff:"الحركة متوقفة",
+    parentTitle:"للأهل 🌿",
+    parentText:"تطبيق هادئ للأطفال من 3 إلى 8 سنوات: حروف عربية وكلمات فنلندية بالنطق الصحيح وأرقام وألعاب عدّ وفرز وأحجيات وتتبّع حروف ومشاعر وتلوين و7 قصص قصيرة وأنشطة يومية هادئة وركن للتنفس والتركيز. بلا إعلانات وبلا مؤقّتات ضاغطة، ويمكن إيقاف الصوت والحركة من الأعلى.",
+    footerText:"من فنلنداوي FINLANDawi — للأطفال العرب في فنلندا",
+    footerLink:"finlandawi.fi — زوروا مدونة فنلنداوي",
+    listen:"استمع", listenAr:"استمع بالعربية", listenFi:"استمع بالفنلندية",
+    playAgain:"العب من جديد 🔄",
+    navArabic:"الحروف العربية", navArabicSub:"أ ب ت… مع كلمات وصوت",
+    navFinnish:"كلمات فنلندية", navFinnishSub:"Suomi بالنطق الصحيح",
+    navNumbers:"الأرقام 1–20", navNumbersSub:"بالعربية والفنلندية",
+    navMemory:"لعبة الذاكرة", navMemorySub:"حيوانات وألوان وأشكال",
+    navColoring:"التلوين", navColoringSub:"لوّن الثعلب والبيت والسمكة",
+    navStory:"قصة نورا", navStorySub:"نورا والشفق القطبي",
+    navCalm:"الركن الهادئ 🌙", navCalmSub:"تنفّس وتركيز ومطابقة لطيفة — بلا استعجال",
+    arabicTitle:"الحروف العربية", arabicSub:"اضغط على حرف لتسمعه مع كلمته",
+    finnishTitle:"كلمات فنلندية 🇫🇮", finnishSub:"اضغط على كلمة لتسمع نطقها الفنلندي",
+    numbersTitle:"الأرقام 1–20", numbersSub:"اضغط على رقم واسمعه بالعربية والفنلندية",
+    memoryTitle:"لعبة الذاكرة", memorySub:"ابحث عن كل زوجين متشابهين، على مهلك",
+    coloringTitle:"التلوين 🎨", coloringSub:"اختر لونًا ثم اضغط على المكان الذي تريد تلوينه",
+    storyTitle:"نورا والشفق القطبي", storySub:"قصة قصيرة قبل النوم",
+    calmTitle:"الركن الهادئ 🌙", calmSub:"مكان لطيف للتنفس والتركيز، بلا أضواء مزعجة وبلا استعجال",
+    catAnimals:"حيوانات 🦊", catColors:"ألوان 🎨", catShapes:"أشكال ⭐",
+    pairsFound:"وجدت {a} من {b} أزواج", wellDone:"أحسنت! وجدت كل الأزواج 🌟",
+    sceneFox:"الثعلب 🦊", sceneHouse:"البيت 🏠", sceneFish:"السمكة 🐠",
+    clear:"ابدأ من جديد", save:"احفظ صورتي ⬇",
+    prev:"السابق", next:"التالي", storyEnd:"النهاية 🌙",
+    breathTitle:"دائرة التنفس", breathSub:"تنفّس مع الدائرة ببطء، وابدأ وتوقف متى شئت",
+    breathStart:"ابدأ التنفس", breathStop:"توقف",
+    breatheIn:"شهيق… خذ نفسًا ببطء", breatheHold:"احتفظ بالنفس", breatheOut:"زفير… أخرج النفس ببطء",
+    breathReady:"جاهز؟ اضغط ابدأ",
+    focusTitle:"وقت التركيز", focusSub:"اختر وقتًا هادئًا للرسم أو القراءة أو اللعب، والدائرة تُريك الوقت",
+    focusLabel:"وقت هادئ", focusStart:"ابدأ", focusPause:"إيقاف مؤقت", focusResume:"تابع", focusReset:"من جديد",
+    focusDone:"انتهى الوقت الهادئ. أحسنت 🌿", minute:"دقيقة", minutes:"دقائق",
+    gentleTitle:"مطابقة لطيفة", gentleSub:"أربعة أزواج فقط، بلا عدّ وبلا استعجال",
+    navGames:"ألعاب جديدة 🎲", navGamesSub:"عدّ وابحث وافرز وتتبّع الحروف",
+    navStories:"مكتبة القصص 📚", navStoriesSub:"7 قصص قصيرة قبل النوم",
+    navAct:"أنشطة هادئة 🌿", navActSub:"يومي ومشاعري وحركة لطيفة",
+    gamesTitle:"ألعاب جديدة 🎲", gamesSub:"اختر لعبة والعب على مهلك، بلا مؤقّت وبلا خسارة",
+    gCount:"عدّ الأشياء 🔢", gOdd:"ابحث عن المختلف 🔍", gSort:"فرز الألوان والأحجام 🧺",
+    gPuzzle:"أحجية الصورة 🧩", gTrace:"تتبّع الحرف ✏️", gFeel:"وجوه المشاعر 😊",
+    gSeason:"ملابس الفصول 🧣", gAnimal:"اسمع واختر الحيوان 🔊",
+    newRound:"جولة جديدة 🔄", great:"رائع! أحسنت 🌟", tryAgain:"حاول مرة أخرى، على مهلك 🌿",
+    countQ:"كم عددها؟ عدّها ببطء", oddQ:"واحد منها مختلف… اضغط عليه",
+    sortColorQ:"اضغط على كل شيء لونه {c}", sortBigQ:"اضغط على كل الكبير", sortSmallQ:"اضغط على كل الصغير",
+    puzzleQ:"اضغط على قطعتين لتبديل مكانهما حتى ترتّب الصورة من 1 إلى 4",
+    traceQ:"تتبّع الحرف بإصبعك أو بالفأرة", traceClear:"امسح 🧽", traceNext:"حرف آخر ➜",
+    feelQ:"اضغط على الوجه الذي يشعر بـ{c}", feelNames:["سعيد","حزين","نعسان","متحمس","هادئ","مندهش"],
+    seasonQ:"الجو {c}… اضغط على الملابس المناسبة", seasonNames:["شتوي بارد ❄️","صيفي مشمس ☀️","ممطر 🌧️"],
+    animalQ:"استمع إلى الاسم بالفنلندية ثم اضغط على الحيوان الصحيح", listenAgain:"استمع مرة أخرى 🔊",
+    actTitle:"أنشطة هادئة 🌿", actSub:"روتين يومي ومشاعر وحركة لطيفة، خطوة خطوة",
+    routineTitle:"ترتيب يومي ☀️", routineSub:"اضغط على البطاقات بالترتيب الصحيح من الصباح إلى النوم",
+    routineDone:"أحسنت! رتّبت اليوم كله 🌟", routineNext:"صحيح! ما التالي؟",
+    feelTitle:"ميزان المشاعر 🌡️", feelSub:"كيف تشعر الآن؟ اضغط على اللون الأقرب لشعورك",
+    moveTitle:"استراحة حركة لطيفة 🦋", moveSub:"حركة صغيرة وهادئة، توقف متى شئت",
+    moveNextBtn:"حركة أخرى ➜",
+    storiesTitle:"مكتبة القصص 📚", storiesSub:"اختر قصة واقرأها صفحة صفحة",
+    pagesWord:"صفحات"
+
+  },
+  en: {
+    hello:"Hello, friend! 🌿", helloSub:"Play and learn Arabic and Finnish with Nora and the fox",
+    back:"Back", soundOn:"Sound on", soundOff:"Sound off",
+    motionOn:"Gentle motion on", motionOff:"Motion off",
+    parentTitle:"For parents 🌿",
+    parentText:"A calm app for children aged 3–8: Arabic letters, Finnish words with correct pronunciation, numbers, counting, sorting, puzzle, letter-tracing and feelings games, coloring, 7 short stories, calm daily activities, and a corner for breathing and focus. No ads, no pressuring timers, and sound and motion can be switched off at the top.",
+    footerText:"From FINLANDawi — for Arab children in Finland",
+    footerLink:"finlandawi.fi — Visit the FINLANDawi blog",
+    listen:"Listen", listenAr:"Listen in Arabic", listenFi:"Listen in Finnish",
+    playAgain:"Play again 🔄",
+    navArabic:"Arabic letters", navArabicSub:"With words and sound",
+    navFinnish:"Finnish words", navFinnishSub:"Suomi with correct pronunciation",
+    navNumbers:"Numbers 1–20", navNumbersSub:"In Arabic and Finnish",
+    navMemory:"Memory game", navMemorySub:"Animals, colors and shapes",
+    navColoring:"Coloring", navColoringSub:"Color the fox, house and fish",
+    navStory:"Nora's story", navStorySub:"Nora and the northern lights",
+    navCalm:"Calm corner 🌙", navCalmSub:"Breathing, focus and gentle matching — no hurry",
+    arabicTitle:"Arabic letters", arabicSub:"Tap a letter to hear it with its word",
+    finnishTitle:"Finnish words 🇫🇮", finnishSub:"Tap a word to hear its Finnish pronunciation",
+    numbersTitle:"Numbers 1–20", numbersSub:"Tap a number and hear it in Arabic and Finnish",
+    memoryTitle:"Memory game", memorySub:"Find each matching pair, in your own time",
+    coloringTitle:"Coloring 🎨", coloringSub:"Pick a color, then tap the part you want to color",
+    storyTitle:"Nora and the northern lights", storySub:"A short bedtime story",
+    calmTitle:"Calm corner 🌙", calmSub:"A gentle place to breathe and focus, with no flashing lights and no hurry",
+    catAnimals:"Animals 🦊", catColors:"Colors 🎨", catShapes:"Shapes ⭐",
+    pairsFound:"You found {a} of {b} pairs", wellDone:"Well done! You found every pair 🌟",
+    sceneFox:"Fox 🦊", sceneHouse:"House 🏠", sceneFish:"Fish 🐠",
+    clear:"Start over", save:"Save my picture ⬇",
+    prev:"Back", next:"Next", storyEnd:"The end 🌙",
+    breathTitle:"Breathing circle", breathSub:"Breathe slowly with the circle, start and stop whenever you like",
+    breathStart:"Start breathing", breathStop:"Stop",
+    breatheIn:"Breathe in… slowly", breatheHold:"Hold your breath", breatheOut:"Breathe out… slowly",
+    breathReady:"Ready? Press start",
+    focusTitle:"Focus time", focusSub:"Choose a quiet time for drawing, reading or playing, and the circle shows the time",
+    focusLabel:"quiet time", focusStart:"Start", focusPause:"Pause", focusResume:"Continue", focusReset:"Reset",
+    focusDone:"Quiet time is finished. Well done 🌿", minute:"minute", minutes:"minutes",
+    gentleTitle:"Gentle matching", gentleSub:"Just four pairs, with no counting and no hurry",
+    navGames:"New games 🎲", navGamesSub:"Count, find, sort and trace letters",
+    navStories:"Story library 📚", navStoriesSub:"7 short bedtime stories",
+    navAct:"Calm activities 🌿", navActSub:"My day, my feelings, gentle movement",
+    gamesTitle:"New games 🎲", gamesSub:"Pick a game and play in your own time — no timer, no losing",
+    gCount:"Count the things 🔢", gOdd:"Find the different one 🔍", gSort:"Sort colors & sizes 🧺",
+    gPuzzle:"Picture puzzle 🧩", gTrace:"Trace the letter ✏️", gFeel:"Feeling faces 😊",
+    gSeason:"Season clothes 🧣", gAnimal:"Listen & pick the animal 🔊",
+    newRound:"New round 🔄", great:"Great! Well done 🌟", tryAgain:"Try again, take your time 🌿",
+    countQ:"How many are there? Count slowly", oddQ:"One of them is different… tap it",
+    sortColorQ:"Tap everything that is {c}", sortBigQ:"Tap all the big ones", sortSmallQ:"Tap all the small ones",
+    puzzleQ:"Tap two pieces to swap them until the picture is in order 1 to 4",
+    traceQ:"Trace the letter with your finger or mouse", traceClear:"Clear 🧽", traceNext:"Another letter ➜",
+    feelQ:"Tap the face that feels {c}", feelNames:["happy","sad","sleepy","excited","calm","surprised"],
+    seasonQ:"It is {c}… tap the right clothes", seasonNames:["cold and wintry ❄️","sunny and summery ☀️","rainy 🌧️"],
+    animalQ:"Listen to the Finnish name, then tap the right animal", listenAgain:"Listen again 🔊",
+    actTitle:"Calm activities 🌿", actSub:"Daily routine, feelings and gentle movement, step by step",
+    routineTitle:"Order my day ☀️", routineSub:"Tap the cards in the right order, from morning to bedtime",
+    routineDone:"Well done! You ordered the whole day 🌟", routineNext:"Right! What comes next?",
+    feelTitle:"Feelings thermometer 🌡️", feelSub:"How do you feel now? Tap the color closest to your feeling",
+    moveTitle:"Gentle movement break 🦋", moveSub:"A small, calm movement — stop whenever you like",
+    moveNextBtn:"Another movement ➜",
+    storiesTitle:"Story library 📚", storiesSub:"Choose a story and read it page by page",
+    pagesWord:"pages"
+
+  }
+};
+
+var AR_LETTERS = [
+  ["أ","أسد","🦁","lion"],["ب","بطة","🦆","duck"],["ت","تفاح","🍎","apple"],["ث","ثعلب","🦊","fox"],
+  ["ج","جمل","🐪","camel"],["ح","حصان","🐴","horse"],["خ","خبز","🍞","bread"],["د","دجاجة","🐔","hen"],
+  ["ذ","ذئب","🐺","wolf"],["ر","ريشة","🪶","feather"],["ز","زرافة","🦒","giraffe"],["س","سمكة","🐠","fish"],
+  ["ش","شمس","☀️","sun"],["ص","صقر","🦅","falcon"],["ض","ضفدع","🐸","frog"],["ط","طائرة","✈️","airplane"],
+  ["ظ","ظبي","🦌","gazelle"],["ع","عنب","🍇","grapes"],["غ","غيمة","☁️","cloud"],["ف","فراشة","🦋","butterfly"],
+  ["ق","قمر","🌙","moon"],["ك","كتاب","📖","book"],["ل","ليمون","🍋","lemon"],["م","موز","🍌","banana"],
+  ["ن","نجمة","⭐","star"],["هـ","هدية","🎁","gift"],["و","وردة","🌹","rose"],["ي","يد","✋","hand"]
+];
+
+var FI_WORDS = [
+  ["kissa","Kissa","🐱","قطة","cat"],["koira","Koira","🐶","كلب","dog"],
+  ["kettu","Kettu","🦊","ثعلب","fox"],["poro","Poro","🦌","رنّة","reindeer"],
+  ["karhu","Karhu","🐻","دب","bear"],["pollo","Pöllö","🦉","بومة","owl"],
+  ["kala","Kala","🐠","سمكة","fish"],["lintu","Lintu","🐦","طائر","bird"],
+  ["aurinko","Aurinko","☀️","شمس","sun"],["kuu","Kuu","🌙","قمر","moon"],
+  ["tahti","Tähti","⭐","نجمة","star"],["lumi","Lumi","❄️","ثلج","snow"],
+  ["puu","Puu","🌲","شجرة","tree"],["talo","Talo","🏠","بيت","house"],
+  ["kirja","Kirja","📖","كتاب","book"],["omena","Omena","🍎","تفاحة","apple"]
+];
+
+var NUM_AR = ["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة",
+  "أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر","عشرون"];
+var NUM_FI = ["yksi","kaksi","kolme","neljä","viisi","kuusi","seitsemän","kahdeksan","yhdeksän","kymmenen",
+  "yksitoista","kaksitoista","kolmetoista","neljätoista","viisitoista","kuusitoista","seitsemäntoista","kahdeksantoista","yhdeksäntoista","kaksikymmentä"];
+var NUM_FI_PRON = ["يُكسي","كاكسي","كولمي","نِليا","فيسي","كوسي","سَيتسِمان","كاهدِكسان","يُهدِكسان","كومِّنِن",
+  "يُكسيتويستا","كاكسيتويستا","كولميتويستا","نِلياتويستا","فيسيتويستا","كوسيتويستا","سَيتسِمانتويستا","كاهدِكسان تويستا","يُهدِكسان تويستا","كاكسي كومِّنتا"];
+
+var ANIMALS = [
+  ["🦊","ثعلب","fox"],["🐱","قطة","cat"],["🐶","كلب","dog"],["🦉","بومة","owl"],
+  ["🐻","دب","bear"],["🦌","رنّة","reindeer"],["🐠","سمكة","fish"],["🐦","طائر","bird"]
+];
+var COLORS = [
+  ["#e05252","أحمر","red","punainen"],["#3d8bc2","أزرق","blue","sininen"],
+  ["#5da24a","أخضر","green","vihreä"],["#f2c230","أصفر","yellow","keltainen"],
+  ["#e8734a","برتقالي","orange","oranssi"],["#7a6fc0","بنفسجي","purple","violetti"],
+  ["#d66a92","وردي","pink","vaaleanpunainen"],["#8a5a3b","بني","brown","ruskea"]
+];
+var SHAPES = [
+  ["circle","دائرة","circle","ympyrä"],["square","مربع","square","neliö"],
+  ["triangle","مثلث","triangle","kolmio"],["star","نجمة","star","tähti"],
+  ["heart","قلب","heart","sydän"],["diamond","معيّن","diamond","timantti"]
+];
+
+var STORY = {
+  ar: [
+    "في ليلة شتوية هادئة في فنلندا، خرجت نورا مع صديقها الثعلب الصغير ليريا الثلج يلمع تحت النجوم.",
+    "فجأة، رقصت ألوان خضراء وبنفسجية في السماء. قال الثعلب: «هذا هو الشفق القطبي!»",
+    "جلست نورا والثعلب بهدوء، يشربان مشروبًا دافئًا ويراقبان الألوان وهي تتموّج مثل نهر في السماء.",
+    "وعندما تعبت عيناهما، عادا إلى البيت الدافئ. قالت نورا: «تصبح على خير يا سماء». وناما بسعادة. 🌙"
+  ],
+  en: [
+    "On a quiet winter night in Finland, Nora went out with her friend the little fox to see the snow shining under the stars.",
+    "Suddenly, green and purple colors danced in the sky. The fox said: “These are the northern lights!”",
+    "Nora and the fox sat quietly, drinking something warm and watching the colors wave like a river in the sky.",
+    "When their eyes grew tired, they went back to the warm house. Nora said: “Good night, sky.” And they slept happily. 🌙"
+  ]
+};
+var STORY_POS = ["center 58%","center 18%","center 40%","center 72%"];
+
+var lang = "ar";
+var soundOn = true;
+var motionOn = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var player = document.getElementById("player");
+function t(k){ return STR[lang][k] || k; }
+function el(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* Pronunciation uses the recorded files that travel with
+   the app, never device text-to-speech, so the correct Arabic and Finnish
+   pronunciation is preserved wherever the app is hosted. */
+function play(src){
+  if(!soundOn) return;
+  try{
+    player.pause();
+    player.src = new URL(src, document.baseURI).href;
+    player.currentTime = 0;
+    var p = player.play();
+    if(p && p.catch) p.catch(function(){});
+  }catch(e){}
+}
+/* Every recorded pronunciation file is listed literally below so the
+   exported app (apps.finlandawi.fi/kids/) resolves all 84 recordings
+   with no dynamic asset paths. Recordings are unchanged. */
+var AUDIO = {
+  "ar-letter-1": "assets/3ac02b291ea0.mp3",
+  "ar-letter-10": "assets/8ec3d2c688a8.mp3",
+  "ar-letter-11": "assets/d40451820cf6.mp3",
+  "ar-letter-12": "assets/ca796583b272.mp3",
+  "ar-letter-13": "assets/1752f5651064.mp3",
+  "ar-letter-14": "assets/d2cdfd7e76b2.mp3",
+  "ar-letter-15": "assets/a5f0ba8eecd4.mp3",
+  "ar-letter-16": "assets/f15cda52f7ee.mp3",
+  "ar-letter-17": "assets/8376efab10f5.mp3",
+  "ar-letter-18": "assets/b7abba12c19c.mp3",
+  "ar-letter-19": "assets/863c0bcf2cd7.mp3",
+  "ar-letter-2": "assets/4012cf489d9e.mp3",
+  "ar-letter-20": "assets/db49d838722d.mp3",
+  "ar-letter-21": "assets/fb375cff8652.mp3",
+  "ar-letter-22": "assets/838f58639281.mp3",
+  "ar-letter-23": "assets/a68c1139a670.mp3",
+  "ar-letter-24": "assets/108e2b5b301c.mp3",
+  "ar-letter-25": "assets/67ad679b0ffd.mp3",
+  "ar-letter-26": "assets/e8b2bc4ff567.mp3",
+  "ar-letter-27": "assets/b8aa525edb12.mp3",
+  "ar-letter-28": "assets/0d7b9603589e.mp3",
+  "ar-letter-3": "assets/78641c9443f9.mp3",
+  "ar-letter-4": "assets/2d6a3f709220.mp3",
+  "ar-letter-5": "assets/0601a6972a51.mp3",
+  "ar-letter-6": "assets/a2c9e126c8a6.mp3",
+  "ar-letter-7": "assets/1e31beb36e84.mp3",
+  "ar-letter-8": "assets/ebcbcec4eeac.mp3",
+  "ar-letter-9": "assets/bd59c50c63e6.mp3",
+  "ar-num-1": "assets/465d7d59b71b.mp3",
+  "ar-num-10": "assets/cf6e3fbd1a4f.mp3",
+  "ar-num-11": "assets/f629671b5ba7.mp3",
+  "ar-num-12": "assets/18e76095076e.mp3",
+  "ar-num-13": "assets/213a60e714c8.mp3",
+  "ar-num-14": "assets/7cc442188f5d.mp3",
+  "ar-num-15": "assets/f16e473dab9b.mp3",
+  "ar-num-16": "assets/0fc2a05eefd7.mp3",
+  "ar-num-17": "assets/da503693d22d.mp3",
+  "ar-num-18": "assets/969eebe082bb.mp3",
+  "ar-num-19": "assets/9a2b1e81f782.mp3",
+  "ar-num-2": "assets/6968444a5cef.mp3",
+  "ar-num-20": "assets/333b5e6e0794.mp3",
+  "ar-num-3": "assets/d91c68f4523a.mp3",
+  "ar-num-4": "assets/4dc27cf2a5df.mp3",
+  "ar-num-5": "assets/7905cf733d76.mp3",
+  "ar-num-6": "assets/de1fbd98d9b6.mp3",
+  "ar-num-7": "assets/7607abc133e0.mp3",
+  "ar-num-8": "assets/499d7d6806aa.mp3",
+  "ar-num-9": "assets/4d9a406756cf.mp3",
+  "fi-aurinko": "assets/7ba9aa956df1.mp3",
+  "fi-kala": "assets/3ea34ad325b7.mp3",
+  "fi-karhu": "assets/17a2e96af6cc.mp3",
+  "fi-kettu": "assets/759ad4298a4d.mp3",
+  "fi-kirja": "assets/c96b213df1fd.mp3",
+  "fi-kissa": "assets/60053730a34d.mp3",
+  "fi-koira": "assets/8780f2bd9352.mp3",
+  "fi-kuu": "assets/b6711b9cd3a7.mp3",
+  "fi-lintu": "assets/b3663e55b641.mp3",
+  "fi-lumi": "assets/f12fc0f0942f.mp3",
+  "fi-num-1": "assets/3afa5e317520.mp3",
+  "fi-num-10": "assets/b8ec9538701d.mp3",
+  "fi-num-11": "assets/e2d964bd4a4c.mp3",
+  "fi-num-12": "assets/4f7ad9aab4d0.mp3",
+  "fi-num-13": "assets/bcc3e5a2c157.mp3",
+  "fi-num-14": "assets/213f67df2a54.mp3",
+  "fi-num-15": "assets/d60b020bf40a.mp3",
+  "fi-num-16": "assets/5fe114147f9f.mp3",
+  "fi-num-17": "assets/b5d144f19e0f.mp3",
+  "fi-num-18": "assets/9767384a4f15.mp3",
+  "fi-num-19": "assets/e694e5e689f1.mp3",
+  "fi-num-2": "assets/b94c3eae2dd0.mp3",
+  "fi-num-20": "assets/cfe4b656668d.mp3",
+  "fi-num-3": "assets/f5e4fc4262ec.mp3",
+  "fi-num-4": "assets/7d42e145b448.mp3",
+  "fi-num-5": "assets/5b9deb8baa41.mp3",
+  "fi-num-6": "assets/d6b7502d39e0.mp3",
+  "fi-num-7": "assets/6b6b4d0a8a61.mp3",
+  "fi-num-8": "assets/3818e7ee5b2c.mp3",
+  "fi-num-9": "assets/ef202a3a3887.mp3",
+  "fi-omena": "assets/b60c5da3e5b9.mp3",
+  "fi-pollo": "assets/33037c5e3aba.mp3",
+  "fi-poro": "assets/b7fac1501dd8.mp3",
+  "fi-puu": "assets/3893075ab7fa.mp3",
+  "fi-tahti": "assets/70be2d026bb6.mp3",
+  "fi-talo": "assets/06de8d7b06e2.mp3"
+};
+function playKey(key){ var src = AUDIO[key]; if(src) play(src); }
+var audioCtx = null;
+function softChime(){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    [523.25, 659.25].forEach(function(freq, i){
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      var start = audioCtx.currentTime + i*0.18;
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(0.06, start+0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, start+0.9);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(start); o.stop(start+1);
+    });
+  }catch(e){}
+}
+
+/* ---------- navigation ---------- */
+function show(view){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  el("view-"+view).classList.add("active");
+  window.scrollTo(0,0);
+  if(view !== "calm"){ stopBreathing(); }
+}
+document.querySelectorAll("[data-back]").forEach(function(b){
+  b.addEventListener("click", function(){ show("home"); });
+});
+
+var NAV = [
+  ["arabic","أ","navArabic","navArabicSub","var(--teal-soft)"],
+  ["finnish","🇫🇮","navFinnish","navFinnishSub","var(--sky-soft)"],
+  ["numbers","123","navNumbers","navNumbersSub","var(--mustard-soft)"],
+  ["memory","🦊","navMemory","navMemorySub","var(--coral-soft)"],
+  ["games","🎲","navGames","navGamesSub","var(--green-soft)"],
+  ["coloring","🎨","navColoring","navColoringSub","var(--pink-soft)"],
+  ["story","📚","navStories","navStoriesSub","var(--violet-soft)"],
+  ["activities","🌿","navAct","navActSub","var(--teal-soft)"],
+  ["calm","🌙","navCalm","navCalmSub",""]
+];
+function renderHome(){
+  el("homeGrid").innerHTML = NAV.map(function(n){
+    return '<button type="button" class="nav-card'+(n[0]==="calm"?" calm":"")+'" data-go="'+n[0]+'"'+
+      (n[4]?' style="background:'+n[4]+'"':"")+'>'+
+      '<span class="big" aria-hidden="true">'+n[1]+'</span><b>'+t(n[2])+'</b><small>'+t(n[3])+'</small></button>';
+  }).join("");
+  el("homeGrid").querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-go")); });
+  });
+}
+
+/* ---------- Arabic letters ---------- */
+var selArabic = 0;
+function renderArabic(){
+  var d = AR_LETTERS[selArabic];
+  el("arabicDetail").innerHTML =
+    '<div class="pic" aria-hidden="true">'+d[2]+'</div>'+
+    '<div class="huge" lang="ar">'+d[0]+'</div>'+
+    '<div class="word" lang="ar">'+d[1]+'</div>'+
+    '<div class="sub">'+esc(d[3])+'</div>'+
+    '<div class="play-row"><button type="button" class="play-btn" id="arPlay">🔊 '+t("listen")+'</button></div>';
+  el("arPlay").addEventListener("click", function(){ playKey("ar-letter-"+(selArabic+1)); });
+  el("arabicTiles").innerHTML = AR_LETTERS.map(function(x,i){
+    return '<button type="button" class="tile'+(i===selArabic?" sel":"")+'" data-i="'+i+'" aria-label="'+x[1]+'">'+
+      '<span class="glyph" lang="ar">'+x[0]+'</span><small lang="ar">'+x[1]+'</small></button>';
+  }).join("");
+  el("arabicTiles").querySelectorAll(".tile").forEach(function(b){
+    b.addEventListener("click", function(){
+      selArabic = parseInt(b.getAttribute("data-i"),10);
+      renderArabic();
+      playKey("ar-letter-"+(selArabic+1));
+    });
+  });
+}
+
+/* ---------- Finnish words ---------- */
+var selFinnish = 0;
+function renderFinnish(){
+  var d = FI_WORDS[selFinnish];
+  el("finnishDetail").innerHTML =
+    '<div class="pic" aria-hidden="true">'+d[2]+'</div>'+
+    '<div class="word" lang="fi" dir="ltr">'+d[1]+'</div>'+
+    '<div class="sub"><span lang="ar">'+d[3]+'</span> · '+esc(d[4])+'</div>'+
+    '<div class="play-row"><button type="button" class="play-btn" id="fiPlay">🔊 '+t("listen")+'</button></div>';
+  el("fiPlay").addEventListener("click", function(){ playKey("fi-"+d[0]); });
+  el("finnishTiles").innerHTML = FI_WORDS.map(function(x,i){
+    return '<button type="button" class="tile'+(i===selFinnish?" sel":"")+'" data-i="'+i+'">'+
+      '<span class="pic" aria-hidden="true">'+x[2]+'</span>'+
+      '<small lang="fi" dir="ltr" style="font-size:17px;color:var(--ink)">'+x[1]+'</small>'+
+      '<small lang="ar">'+x[3]+'</small></button>';
+  }).join("");
+  el("finnishTiles").querySelectorAll(".tile").forEach(function(b){
+    b.addEventListener("click", function(){
+      selFinnish = parseInt(b.getAttribute("data-i"),10);
+      renderFinnish();
+      playKey("fi-"+FI_WORDS[selFinnish][0]);
+    });
+  });
+}
+
+/* ---------- Numbers ---------- */
+var selNumber = 1;
+function renderNumbers(){
+  var i = selNumber - 1;
+  var dots = "";
+  for(var k=0;k<selNumber;k++) dots += "<i></i>";
+  el("numberDetail").innerHTML =
+    '<div class="huge" dir="ltr">'+selNumber+'</div>'+
+    '<div class="word"><span lang="ar">'+NUM_AR[i]+'</span> · <span lang="fi" dir="ltr">'+NUM_FI[i]+'</span></div>'+
+    '<div class="sub" lang="ar">'+NUM_FI_PRON[i]+'</div>'+
+    '<div class="dots" aria-hidden="true">'+dots+'</div>'+
+    '<div class="play-row">'+
+      '<button type="button" class="play-btn" id="numAr">🔊 '+t("listenAr")+'</button>'+
+      '<button type="button" class="play-btn alt" id="numFi">🔊 '+t("listenFi")+'</button>'+
+    '</div>';
+  el("numAr").addEventListener("click", function(){ playKey("ar-num-"+selNumber); });
+  el("numFi").addEventListener("click", function(){ playKey("fi-num-"+selNumber); });
+  var html = "";
+  for(var n=1;n<=20;n++){
+    html += '<button type="button" class="tile'+(n===selNumber?" sel":"")+'" data-n="'+n+'">'+
+      '<span class="glyph" dir="ltr">'+n+'</span><small lang="fi" dir="ltr">'+NUM_FI[n-1]+'</small></button>';
+  }
+  el("numberTiles").innerHTML = html;
+  el("numberTiles").querySelectorAll(".tile").forEach(function(b){
+    b.addEventListener("click", function(){
+      selNumber = parseInt(b.getAttribute("data-n"),10);
+      renderNumbers();
+      playKey((lang==="ar" ? "ar-num-" : "fi-num-")+selNumber);
+    });
+  });
+}
+
+/* ---------- Memory games ---------- */
+function shapeSvg(kind, color){
+  var c = color || "#7a6fc0";
+  if(kind==="circle") return '<svg class="shape-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="'+c+'"/></svg>';
+  if(kind==="square") return '<svg class="shape-svg" viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="10" fill="'+c+'"/></svg>';
+  if(kind==="triangle") return '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,12 90,86 10,86" fill="'+c+'"/></svg>';
+  if(kind==="star") return '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,6 62,38 96,38 68,58 79,92 50,71 21,92 32,58 4,38 38,38" fill="'+c+'"/></svg>';
+  if(kind==="heart") return '<svg class="shape-svg" viewBox="0 0 100 100"><path d="M50 88 C20 62 8 44 8 29 C8 15 18 7 30 7 C40 7 47 13 50 20 C53 13 60 7 70 7 C82 7 92 15 92 29 C92 44 80 62 50 88 Z" fill="'+c+'"/></svg>';
+  return '<svg class="shape-svg" viewBox="0 0 100 100"><polygon points="50,6 90,50 50,94 10,50" fill="'+c+'"/></svg>';
+}
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; }
+  return a;
+}
+function makeMemory(gridEl, statusEl, items, gentle){
+  var deck = shuffle(items.concat(items).map(function(it,idx){ return {it:it, key:it.key, uid:idx}; }));
+  var open = [], matched = 0, busy = false;
+  statusEl.textContent = gentle ? "" : t("pairsFound").replace("{a}",0).replace("{b}",items.length);
+  gridEl.innerHTML = deck.map(function(card,idx){
+    return '<button type="button" class="mem-card" data-idx="'+idx+'" aria-label="card">'+
+      '<span class="back-mark" aria-hidden="true">✦</span></button>';
+  }).join("");
+  var buttons = gridEl.querySelectorAll(".mem-card");
+  function face(card){
+    var it = card.it;
+    var label = lang==="ar" ? it.ar : it.en;
+    var extra = it.fi ? ' · <span lang="fi" dir="ltr">'+it.fi+'</span>' : "";
+    return it.html + '<small>'+label+extra+'</small>';
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(busy) return;
+      var idx = parseInt(btn.getAttribute("data-idx"),10);
+      var card = deck[idx];
+      if(card.done || open.indexOf(idx) !== -1) return;
+      btn.classList.add("open");
+      btn.innerHTML = face(card);
+      open.push(idx);
+      if(open.length === 2){
+        var a = deck[open[0]], b = deck[open[1]];
+        if(a.key === b.key){
+          a.done = b.done = true;
+          buttons[open[0]].classList.add("matched");
+          buttons[open[1]].classList.add("matched");
+          open = []; matched++;
+          softChime();
+          if(matched === items.length){
+            statusEl.textContent = t("wellDone");
+          } else if(!gentle){
+            statusEl.textContent = t("pairsFound").replace("{a}",matched).replace("{b}",items.length);
+          }
+        } else {
+          busy = true;
+          var first = open[0], second = open[1];
+          setTimeout(function(){
+            [first,second].forEach(function(i2){
+              buttons[i2].classList.remove("open");
+              buttons[i2].innerHTML = '<span class="back-mark" aria-hidden="true">✦</span>';
+            });
+            open = []; busy = false;
+          }, 1100);
+        }
+      }
+    });
+  });
+}
+var memCat = "animals";
+function memItems(){
+  if(memCat==="animals") return ANIMALS.slice(0,6).map(function(a){
+    return {key:a[0], html:'<span aria-hidden="true">'+a[0]+'</span>', ar:a[1], en:a[2]};
+  });
+  if(memCat==="colors") return COLORS.slice(0,6).map(function(c){
+    return {key:c[0], html:'<span class="blob" style="background:'+c[0]+'" aria-hidden="true"></span>', ar:c[1], en:c[2], fi:c[3]};
+  });
+  return SHAPES.map(function(s){
+    return {key:s[0], html:shapeSvg(s[0]), ar:s[1], en:s[2], fi:s[3]};
+  });
+}
+function renderMemory(){
+  var cats = [["animals","catAnimals"],["colors","catColors"],["shapes","catShapes"]];
+  el("memoryChips").innerHTML = cats.map(function(c){
+    return '<button type="button" class="chip" data-cat="'+c[0]+'" aria-pressed="'+(memCat===c[0])+'">'+t(c[1])+'</button>';
+  }).join("");
+  el("memoryChips").querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){ memCat = b.getAttribute("data-cat"); renderMemory(); });
+  });
+  el("memoryAgain").textContent = t("playAgain");
+  makeMemory(el("memoryGrid"), el("memoryStatus"), memItems(), false);
+}
+el("memoryAgain").addEventListener("click", renderMemory);
+
+function renderGentle(){
+  el("gentleAgain").textContent = t("playAgain");
+  var items = ANIMALS.slice(0,4).map(function(a){
+    return {key:a[0], html:'<span aria-hidden="true">'+a[0]+'</span>', ar:a[1], en:a[2]};
+  });
+  makeMemory(el("gentleGrid"), el("gentleStatus"), items, true);
+}
+el("gentleAgain").addEventListener("click", renderGentle);
+
+/* ---------- Coloring ---------- */
+var PALETTE = ["#e05252","#e8734a","#f2c230","#5da24a","#1b8a7d","#3d8bc2","#7a6fc0","#d66a92","#8a5a3b","#33475e","#ffffff"];
+var selColor = PALETTE[0];
+var SCENES = {
+  fox: '<svg viewBox="0 0 400 320" role="img" aria-label="fox">'+
+    '<circle class="region" cx="338" cy="52" r="30"/>'+
+    '<polygon class="region" points="70,300 130,180 190,300"/>'+
+    '<polygon class="region" points="250,300 305,195 360,300"/>'+
+    '<path class="region" d="M120 250 Q60 300 130 308 Q210 315 235 275 Q190 240 120 250 Z"/>'+
+    '<ellipse class="region" cx="205" cy="245" rx="72" ry="58"/>'+
+    '<polygon class="region" points="150,120 168,52 198,105"/>'+
+    '<polygon class="region" points="225,105 255,52 272,122"/>'+
+    '<circle class="region" cx="210" cy="140" r="62"/>'+
+    '<path class="region" d="M168 168 Q210 215 252 168 Q245 205 210 208 Q175 205 168 168 Z"/>'+
+    '<circle cx="188" cy="132" r="7" fill="#33475e"/><circle cx="232" cy="132" r="7" fill="#33475e"/>'+
+    '<ellipse cx="210" cy="168" rx="11" ry="8" fill="#33475e"/></svg>',
+  house: '<svg viewBox="0 0 400 320" role="img" aria-label="house">'+
+    '<circle class="region" cx="56" cy="54" r="32"/>'+
+    '<ellipse class="region" cx="320" cy="52" rx="52" ry="26"/>'+
+    '<rect class="region" x="285" y="88" width="26" height="52"/>'+
+    '<polygon class="region" points="95,150 200,62 305,150"/>'+
+    '<rect class="region" x="120" y="150" width="160" height="128"/>'+
+    '<rect class="region-thin" x="182" y="205" width="42" height="73"/>'+
+    '<rect class="region-thin" x="140" y="178" width="34" height="34"/>'+
+    '<rect class="region-thin" x="238" y="178" width="34" height="34"/>'+
+    '<polygon class="region" points="30,300 62,205 94,300"/>'+
+    '<polygon class="region" points="312,300 344,205 376,300"/>'+
+    '<rect class="region" x="0" y="292" width="400" height="28"/></svg>',
+  fish: '<svg viewBox="0 0 400 320" role="img" aria-label="fish">'+
+    '<circle class="region-thin" cx="70" cy="60" r="18"/><circle class="region-thin" cx="112" cy="40" r="12"/>'+
+    '<circle class="region-thin" cx="330" cy="56" r="15"/>'+
+    '<polygon class="region" points="255,160 345,95 345,225"/>'+
+    '<ellipse class="region" cx="175" cy="160" rx="115" ry="72"/>'+
+    '<path class="region" d="M140 205 Q175 255 215 208 Q178 228 140 205 Z"/>'+
+    '<path class="region" d="M150 118 Q185 78 218 116 Q184 96 150 118 Z"/>'+
+    '<circle cx="112" cy="145" r="9" fill="#33475e"/>'+
+    '<path d="M88 178 Q104 190 120 178" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>'+
+    '<path class="region" d="M40 308 Q55 250 42 215 Q72 248 66 308 Z"/>'+
+    '<path class="region" d="M335 308 Q350 255 338 222 Q366 252 360 308 Z"/>'+
+    '<ellipse class="region" cx="200" cy="300" rx="90" ry="18"/></svg>'
+};
+var selScene = "fox";
+function renderColoring(){
+  var scenes = [["fox","sceneFox"],["house","sceneHouse"],["fish","sceneFish"]];
+  el("sceneChips").innerHTML = scenes.map(function(s){
+    return '<button type="button" class="chip" data-scene="'+s[0]+'" aria-pressed="'+(selScene===s[0])+'">'+t(s[1])+'</button>';
+  }).join("");
+  el("sceneChips").querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){ selScene = b.getAttribute("data-scene"); renderColoring(); });
+  });
+  el("canvasCard").innerHTML = SCENES[selScene];
+  el("canvasCard").querySelectorAll(".region,.region-thin").forEach(function(r){
+    r.addEventListener("click", function(){ r.style.fill = selColor; });
+  });
+  el("palette").innerHTML = PALETTE.map(function(c){
+    return '<button type="button" class="swatch" data-c="'+c+'" aria-pressed="'+(selColor===c)+'" '+
+      'style="background:'+c+'" aria-label="'+c+'"></button>';
+  }).join("");
+  el("palette").querySelectorAll(".swatch").forEach(function(b){
+    b.addEventListener("click", function(){
+      selColor = b.getAttribute("data-c");
+      el("palette").querySelectorAll(".swatch").forEach(function(x){
+        x.setAttribute("aria-pressed", x.getAttribute("data-c")===selColor);
+      });
+    });
+  });
+  el("clearColors").textContent = "🧽 " + t("clear");
+  el("saveColors").textContent = t("save");
+}
+el("clearColors").addEventListener("click", renderColoring);
+el("saveColors").addEventListener("click", function(){
+  var svg = el("canvasCard").querySelector("svg");
+  var clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  clone.setAttribute("width","800"); clone.setAttribute("height","640");
+  var bg = document.createElementNS("http://www.w3.org/2000/svg","rect");
+  bg.setAttribute("x","0"); bg.setAttribute("y","0");
+  bg.setAttribute("width","400"); bg.setAttribute("height","320"); bg.setAttribute("fill","#ffffff");
+  clone.insertBefore(bg, clone.firstChild);
+  var blob = new Blob([new XMLSerializer().serializeToString(clone)], {type:"image/svg+xml;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = 800; canvas.height = 640;
+    canvas.getContext("2d").drawImage(img,0,0,800,640);
+    URL.revokeObjectURL(url);
+    var a = document.createElement("a");
+    a.download = "finlandawi-coloring.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  };
+  img.src = url;
+});
+
+/* ---------- New games ---------- */
+var GAMES = [["count","gCount"],["odd","gOdd"],["sort","gSort"],["puzzle","gPuzzle"],
+  ["trace","gTrace"],["feel","gFeel"],["season","gSeason"],["animal","gAnimal"]];
+var selGame = "count";
+function fbEl(){ return el("gameArea").querySelector("[data-fb]"); }
+function feedback(id, ok){
+  var f = fbEl(); if(!f) return;
+  f.textContent = ok ? t("great") : t("tryAgain");
+  if(ok) softChime();
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function renderGames(){
+  el("gameChips").innerHTML = GAMES.map(function(g){
+    return '<button type="button" class="chip" data-game="'+g[0]+'" aria-pressed="'+(selGame===g[0])+'">'+t(g[1])+'</button>';
+  }).join("");
+  el("gameChips").querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){ selGame = b.getAttribute("data-game"); renderGames(); });
+  });
+  el("gameAgain").textContent = t("newRound");
+  ({count:gameCount, odd:gameOdd, sort:gameSort, puzzle:gamePuzzle,
+    trace:gameTrace, feel:gameFeel, season:gameSeason, animal:gameAnimal})[selGame]();
+}
+el("gameAgain").addEventListener("click", renderGames);
+
+function gameCount(){
+  var icons = ["🍎","⭐","🐠","🌸","🦋","🍓"];
+  var icon = pick(icons), n = 2 + Math.floor(Math.random()*8);
+  var opts = [n];
+  while(opts.length < 3){
+    var v = 1 + Math.floor(Math.random()*10);
+    if(opts.indexOf(v) === -1) opts.push(v);
+  }
+  shuffle(opts);
+  var stage = "";
+  for(var i=0;i<n;i++) stage += "<span aria-hidden=\"true\">"+icon+"</span>";
+  el("gameArea").innerHTML = '<p class="game-prompt">'+t("countQ")+'</p>'+
+    '<div class="count-stage">'+stage+'</div>'+
+    '<div class="opt-row">'+opts.map(function(o){
+      return '<button type="button" class="opt-btn" data-v="'+o+'" dir="ltr">'+o+'</button>';
+    }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+  el("gameArea").querySelectorAll(".opt-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = parseInt(b.getAttribute("data-v"),10) === n;
+      b.classList.add(ok ? "correct" : "tryagain");
+      feedback(null, ok);
+      if(ok) playKey((lang==="ar"?"ar-num-":"fi-num-")+n);
+    });
+  });
+}
+
+function gameOdd(){
+  var pairs = [["🍎","🍐"],["🦊","🐱"],["⭐","🌙"],["🐠","🦋"],["🌲","🌸"],["🚗","✈️"]];
+  var pr = pick(pairs), total = 9, oddAt = Math.floor(Math.random()*total);
+  var html = '<p class="game-prompt">'+t("oddQ")+'</p><div class="pick-grid">';
+  for(var i=0;i<total;i++){
+    html += '<button type="button" class="pick-btn" data-odd="'+(i===oddAt)+'"><span aria-hidden="true">'+
+      (i===oddAt ? pr[1] : pr[0])+'</span></button>';
+  }
+  el("gameArea").innerHTML = html + '</div><p class="feedback" data-fb aria-live="polite"></p>';
+  el("gameArea").querySelectorAll(".pick-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = b.getAttribute("data-odd") === "true";
+      b.classList.add(ok ? "correct" : "tryagain");
+      feedback(null, ok);
+    });
+  });
+}
+
+function gameSort(){
+  var byColor = Math.random() < 0.5;
+  var items = [], need = 0, prompt = "";
+  if(byColor){
+    var cols = COLORS.slice(0,4), target = pick(cols);
+    prompt = t("sortColorQ").replace("{c}", lang==="ar" ? target[1] : target[2]);
+    for(var i=0;i<8;i++){
+      var c = i < 3 ? target : pick(cols.filter(function(x){ return x[0] !== target[0]; }));
+      items.push({html:'<span class="blob" style="background:'+c[0]+';margin:0 auto" aria-hidden="true"></span>',
+        ok:c[0] === target[0]});
+    }
+  } else {
+    var big = Math.random() < 0.5;
+    prompt = big ? t("sortBigQ") : t("sortSmallQ");
+    var icons = ["⭐","🍎","🐠","🌸"];
+    for(var j=0;j<8;j++){
+      var isBig = j < 3;
+      items.push({html:'<span style="font-size:'+(isBig?58:26)+'px" aria-hidden="true">'+pick(icons)+'</span>',
+        ok: big ? isBig : !isBig});
+    }
+  }
+  shuffle(items);
+  need = items.filter(function(x){ return x.ok; }).length;
+  el("gameArea").innerHTML = '<p class="game-prompt">'+prompt+'</p><div class="pick-grid">'+
+    items.map(function(it,i){
+      return '<button type="button" class="pick-btn" data-i="'+i+'">'+it.html+'</button>';
+    }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+  var found = 0;
+  el("gameArea").querySelectorAll(".pick-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var it = items[parseInt(b.getAttribute("data-i"),10)];
+      if(it.done) return;
+      if(it.ok){
+        it.done = true; found++;
+        b.classList.add("correct");
+        if(found === need) feedback(null, true);
+        else fbEl().textContent = found + " / " + need + " 🌿";
+      } else {
+        b.classList.add("tryagain");
+        feedback(null, false);
+      }
+    });
+  });
+}
+
+function gamePuzzle(){
+  var tiles = [
+    {n:1, icon:"🌌", bg:"var(--violet-soft)"}, {n:2, icon:"🦊", bg:"var(--coral-soft)"},
+    {n:3, icon:"🌲", bg:"var(--green-soft)"}, {n:4, icon:"🏠", bg:"var(--mustard-soft)"}
+  ];
+  var order = shuffle([0,1,2,3]);
+  if(order.join("") === "0123") order = [1,0,3,2];
+  var sel = -1;
+  function draw(){
+    el("gameArea").innerHTML = '<p class="game-prompt">'+t("puzzleQ")+'</p><div class="puzzle-grid">'+
+      order.map(function(ti,pos){
+        var tile = tiles[ti];
+        return '<button type="button" class="puzzle-tile'+(pos===sel?" sel":"")+'" data-pos="'+pos+
+          '" style="background:'+tile.bg+'" aria-label="'+tile.n+'"><span aria-hidden="true">'+tile.icon+
+          '</span><small dir="ltr" style="font-size:18px;font-weight:800;color:var(--muted)">'+tile.n+'</small></button>';
+      }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+    el("gameArea").querySelectorAll(".puzzle-tile").forEach(function(b){
+      b.addEventListener("click", function(){
+        var pos = parseInt(b.getAttribute("data-pos"),10);
+        if(sel === -1){ sel = pos; draw(); return; }
+        if(sel === pos){ sel = -1; draw(); return; }
+        var tmp = order[sel]; order[sel] = order[pos]; order[pos] = tmp;
+        sel = -1; draw();
+        if(order.join("") === "0123") feedback(null, true);
+      });
+    });
+  }
+  draw();
+}
+
+var traceIdx = 0;
+function gameTrace(){
+  var letter = AR_LETTERS[traceIdx][0].replace("ـ","");
+  el("gameArea").innerHTML = '<p class="game-prompt">'+t("traceQ")+' — <span lang="ar">'+
+    AR_LETTERS[traceIdx][0]+' '+AR_LETTERS[traceIdx][2]+' '+AR_LETTERS[traceIdx][1]+'</span></p>'+
+    '<div class="trace-wrap"><canvas id="traceCanvas" width="640" height="480"></canvas></div>'+
+    '<div class="play-row"><button type="button" class="play-btn alt" id="traceClear">'+t("traceClear")+'</button>'+
+    '<button type="button" class="play-btn" id="traceNext">'+t("traceNext")+'</button></div>';
+  var cv = el("traceCanvas"), ctx = cv.getContext("2d");
+  function guide(){
+    ctx.clearRect(0,0,640,480);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,640,480);
+    ctx.font = "800 330px 'Baloo Bhaijaan 2', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "#e3edf5";
+    ctx.fillText(letter, 320, 250);
+    ctx.strokeStyle = "#b9cfdf"; ctx.lineWidth = 3;
+    ctx.strokeText(letter, 320, 250);
+  }
+  guide();
+  var drawing = false;
+  function pos(e){
+    var r = cv.getBoundingClientRect();
+    return {x:(e.clientX-r.left)*640/r.width, y:(e.clientY-r.top)*480/r.height};
+  }
+  cv.addEventListener("pointerdown", function(e){
+    drawing = true; cv.setPointerCapture(e.pointerId);
+    var p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x,p.y);
+    ctx.strokeStyle = "#1b8a7d"; ctx.lineWidth = 16;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+  });
+  cv.addEventListener("pointermove", function(e){
+    if(!drawing) return;
+    var p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    cv.addEventListener(ev, function(){ drawing = false; });
+  });
+  el("traceClear").addEventListener("click", guide);
+  el("traceNext").addEventListener("click", function(){
+    traceIdx = (traceIdx+1) % AR_LETTERS.length;
+    gameTrace();
+    playKey("ar-letter-"+(traceIdx+1));
+  });
+}
+
+function faceSvg(kind){
+  var bg = ["#f7d774","#a8c8e8","#c9b8e8","#f4a9a0","#a9d6b5","#f9c784"][kind];
+  var mouths = [
+    '<path d="M30 58 Q50 76 70 58" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>',
+    '<path d="M32 70 Q50 56 68 70" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>',
+    '<ellipse cx="50" cy="66" rx="8" ry="10" fill="#33475e"/>',
+    '<path d="M28 56 Q50 84 72 56 Q50 66 28 56 Z" fill="#33475e"/>',
+    '<path d="M34 64 Q50 70 66 64" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>',
+    '<circle cx="50" cy="66" r="8" fill="none" stroke="#33475e" stroke-width="5"/>'
+  ];
+  var eyes = (kind === 2 || kind === 4)
+    ? '<path d="M24 42 Q32 48 40 42" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>'+
+      '<path d="M60 42 Q68 48 76 42" fill="none" stroke="#33475e" stroke-width="5" stroke-linecap="round"/>'
+    : '<circle cx="32" cy="42" r="'+(kind===5?7:5)+'" fill="#33475e"/><circle cx="68" cy="42" r="'+(kind===5?7:5)+'" fill="#33475e"/>';
+  var brows = kind === 5
+    ? '<path d="M22 28 Q32 22 42 28" fill="none" stroke="#33475e" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M58 28 Q68 22 78 28" fill="none" stroke="#33475e" stroke-width="4" stroke-linecap="round"/>' : "";
+  return '<svg class="face-svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="'+bg+'"/>'+
+    eyes + brows + mouths[kind] +
+    '<circle cx="20" cy="58" r="7" fill="#f2a7a7" opacity=".7"/><circle cx="80" cy="58" r="7" fill="#f2a7a7" opacity=".7"/></svg>';
+}
+function gameFeel(){
+  var target = Math.floor(Math.random()*6);
+  var opts = [target];
+  while(opts.length < 3){
+    var v = Math.floor(Math.random()*6);
+    if(opts.indexOf(v) === -1) opts.push(v);
+  }
+  shuffle(opts);
+  el("gameArea").innerHTML = '<p class="game-prompt">'+
+    t("feelQ").replace("{c}", t("feelNames")[target])+'</p><div class="opt-row">'+
+    opts.map(function(o){
+      return '<button type="button" class="opt-btn" data-v="'+o+'" aria-label="'+t("feelNames")[o]+'">'+faceSvg(o)+'</button>';
+    }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+  el("gameArea").querySelectorAll(".opt-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = parseInt(b.getAttribute("data-v"),10) === target;
+      b.classList.add(ok ? "correct" : "tryagain");
+      feedback(null, ok);
+    });
+  });
+}
+
+function gameSeason(){
+  var sets = [
+    {ok:[["🧣","وشاح","scarf"],["🧤","قفازان","gloves"],["🧥","معطف","coat"]],
+     no:[["🩳","شورت","shorts"],["🕶️","نظارة شمسية","sunglasses"],["☂️","مظلة","umbrella"]]},
+    {ok:[["👕","قميص","t-shirt"],["🩳","شورت","shorts"],["🧢","قبعة","cap"]],
+     no:[["🧣","وشاح","scarf"],["🧤","قفازان","gloves"],["🥾","حذاء شتوي","winter boots"]]},
+    {ok:[["☂️","مظلة","umbrella"],["🧥","معطف مطر","raincoat"],["🥾","حذاء مطر","rain boots"]],
+     no:[["🕶️","نظارة شمسية","sunglasses"],["🩳","شورت","shorts"],["🧢","قبعة","cap"]]}
+  ];
+  var si = Math.floor(Math.random()*3), set = sets[si];
+  var items = shuffle(set.ok.map(function(x){ return {x:x, ok:true}; })
+    .concat(set.no.map(function(x){ return {x:x, ok:false}; })));
+  el("gameArea").innerHTML = '<p class="game-prompt">'+
+    t("seasonQ").replace("{c}", t("seasonNames")[si])+'</p><div class="pick-grid">'+
+    items.map(function(it,i){
+      return '<button type="button" class="pick-btn" data-i="'+i+'"><span aria-hidden="true">'+it.x[0]+
+        '</span><small>'+(lang==="ar" ? it.x[1] : it.x[2])+'</small></button>';
+    }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+  var found = 0;
+  el("gameArea").querySelectorAll(".pick-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var it = items[parseInt(b.getAttribute("data-i"),10)];
+      if(it.done) return;
+      if(it.ok){
+        it.done = true; found++; b.classList.add("correct");
+        if(found === 3) feedback(null, true);
+        else fbEl().textContent = found + " / 3 🌿";
+      } else {
+        b.classList.add("tryagain"); feedback(null, false);
+      }
+    });
+  });
+}
+
+function gameAnimal(){
+  var pool = FI_WORDS.slice(0,8);
+  var target = pick(pool);
+  var opts = [target];
+  while(opts.length < 3){
+    var v = pick(pool);
+    if(opts.indexOf(v) === -1) opts.push(v);
+  }
+  shuffle(opts);
+  el("gameArea").innerHTML = '<p class="game-prompt">'+t("animalQ")+'</p>'+
+    '<div class="play-row" style="margin:0 0 16px"><button type="button" class="play-btn" id="animalPlay">'+
+    t("listenAgain")+'</button></div><div class="pick-grid" style="grid-template-columns:repeat(3,1fr)">'+
+    opts.map(function(o){
+      return '<button type="button" class="pick-btn" data-k="'+o[0]+'"><span aria-hidden="true">'+o[2]+
+        '</span><small>'+(lang==="ar" ? o[3] : o[4])+'</small></button>';
+    }).join("")+'</div><p class="feedback" data-fb aria-live="polite"></p>';
+  function hear(){ playKey("fi-"+target[0]); }
+  el("animalPlay").addEventListener("click", hear);
+  hear();
+  el("gameArea").querySelectorAll(".pick-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ok = b.getAttribute("data-k") === target[0];
+      b.classList.add(ok ? "correct" : "tryagain");
+      feedback(null, ok);
+      if(ok) fbEl().innerHTML = t("great")+' <span lang="fi" dir="ltr">'+target[1]+'</span>';
+    });
+  });
+}
+
+
+/* ---------- Calm activities ---------- */
+var ROUTINE = [
+  ["🌅","أستيقظ","Wake up"],["🪥","أغسل أسناني","Brush my teeth"],
+  ["🥣","أتناول الفطور","Eat breakfast"],["🎒","أذهب إلى المدرسة","Go to school"],
+  ["🧸","ألعب بهدوء","Play quietly"],["🌙","أنام","Go to sleep"]
+];
+function renderRoutine(){
+  el("routineAgain").textContent = t("playAgain");
+  var order = shuffle([0,1,2,3,4,5]);
+  var next = 0;
+  el("routineStatus").textContent = "";
+  el("routineGrid").innerHTML = order.map(function(ri){
+    var r = ROUTINE[ri];
+    return '<button type="button" class="pick-btn" data-r="'+ri+'"><span aria-hidden="true">'+r[0]+
+      '</span><small style="font-size:17px;color:var(--ink)">'+(lang==="ar" ? r[1] : r[2])+'</small></button>';
+  }).join("");
+  el("routineGrid").querySelectorAll(".pick-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ri = parseInt(b.getAttribute("data-r"),10);
+      if(ri < next) return;
+      if(ri === next){
+        next++;
+        b.classList.add("correct");
+        if(next === ROUTINE.length){
+          el("routineStatus").textContent = t("routineDone"); softChime();
+        } else {
+          el("routineStatus").textContent = next + " / " + ROUTINE.length + " — " + t("routineNext");
+        }
+      } else {
+        b.classList.add("tryagain");
+        el("routineStatus").textContent = t("tryAgain");
+        setTimeout(function(){ b.classList.remove("tryagain"); }, 900);
+      }
+    });
+  });
+}
+el("routineAgain").addEventListener("click", renderRoutine);
+
+var FEEL_LEVELS = [
+  ["#5da24a","هادئ وسعيد","Calm and happy","رائع! تابع اللعب أو القراءة بهدوء 🌿","Wonderful! Keep playing or reading calmly 🌿"],
+  ["#a9d6b5","بخير","Okay","جميل. خذ نفسًا عميقًا وابتسم 🙂","Nice. Take a deep breath and smile 🙂"],
+  ["#f2c230","متعب قليلًا","A little tired","اشرب ماءً وارتح قليلًا، أو زر الركن الهادئ 🌙","Drink some water and rest a little, or visit the calm corner 🌙"],
+  ["#e8734a","منزعج","Upset","توقف قليلًا وتنفس ببطء مع دائرة التنفس في الركن الهادئ 🌙","Pause and breathe slowly with the breathing circle in the calm corner 🌙"],
+  ["#e05252","غاضب جدًا","Very angry","أنت بأمان. ابتعد عن الضجيج، تنفس ببطء، وأخبر شخصًا كبيرًا تثق به 🤲","You are safe. Move away from noise, breathe slowly, and tell a grown-up you trust 🤲"]
+];
+function renderFeelings(){
+  el("thermoBox").innerHTML = FEEL_LEVELS.map(function(f,i){
+    return '<button type="button" class="thermo-btn" data-i="'+i+'" aria-pressed="false" style="background:'+f[0]+'">'+
+      (lang==="ar" ? f[1] : f[2])+'</button>';
+  }).join("");
+  el("thermoBox").querySelectorAll(".thermo-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = FEEL_LEVELS[parseInt(b.getAttribute("data-i"),10)];
+      el("thermoBox").querySelectorAll(".thermo-btn").forEach(function(x){
+        x.classList.remove("sel"); x.setAttribute("aria-pressed","false");
+      });
+      b.classList.add("sel"); b.setAttribute("aria-pressed","true");
+      el("feelStatus").textContent = lang==="ar" ? f[3] : f[4];
+    });
+  });
+}
+
+var MOVES = [
+  ["🦋","فراشة هادئة","حرّك ذراعيك ببطء مثل جناحي فراشة، خمس مرات","Calm butterfly","Move your arms slowly like butterfly wings, five times"],
+  ["🌲","شجرة تتمايل","قف وتمايل ببطء يمينًا ويسارًا مثل شجرة في نسيم لطيف","Swaying tree","Stand and sway slowly side to side like a tree in a gentle breeze"],
+  ["🐢","سلحفاة بطيئة","امشِ في مكانك ببطء شديد، خطوة… خطوة…","Slow turtle","Walk in place very slowly, step… step…"],
+  ["⭐","نجمة كبيرة","افتح ذراعيك وساقيك مثل نجمة، ثم عد بهدوء","Big star","Open your arms and legs like a star, then come back gently"],
+  ["🎈","بالون ينتفخ","خذ نفسًا وانتفخ مثل بالون، ثم أخرج النفس ببطء","Balloon breath","Breathe in and puff up like a balloon, then breathe out slowly"],
+  ["🐱","قطة تتمدد","تمدّد ببطء مثل قطة استيقظت من النوم","Stretching cat","Stretch slowly like a cat waking up from sleep"]
+];
+var moveIdx = 0;
+function renderMove(){
+  var m = MOVES[moveIdx % MOVES.length];
+  el("moveIcon").textContent = m[0];
+  el("moveName").textContent = lang==="ar" ? m[1] : m[3];
+  el("moveDesc").textContent = lang==="ar" ? m[2] : m[4];
+  el("moveNext").textContent = t("moveNextBtn");
+}
+el("moveNext").addEventListener("click", function(){ moveIdx++; renderMove(); });
+
+function renderActivities(){ renderRoutine(); renderFeelings(); renderMove(); }
+
+/* ---------- Story library ---------- */
+function sceneSvg(kind){
+  var sky = '<rect width="400" height="300" fill="#cfe7f5"/>';
+  var ground = '<rect y="225" width="400" height="75" fill="#eaf4fb"/>';
+  var trees = '<polygon points="28,232 58,150 88,232" fill="#3f7d5c"/><polygon points="318,232 348,142 378,232" fill="#356b4f"/>';
+  var sun = '<circle cx="340" cy="52" r="28" fill="#f7d774"/>';
+  var body = "";
+  if(kind === "fox"){
+    body = '<circle cx="70" cy="50" r="24" fill="#fdf6d8"/>'+trees+
+      '<polygon points="150,150 166,96 192,140" fill="#e8734a"/><polygon points="212,140 238,96 252,152" fill="#e8734a"/>'+
+      '<circle cx="201" cy="168" r="56" fill="#f08a4b"/><ellipse cx="201" cy="252" rx="70" ry="46" fill="#f08a4b"/>'+
+      '<path d="M168 196 Q201 232 234 196 Q228 226 201 228 Q174 226 168 196Z" fill="#fff4e8"/>'+
+      '<circle cx="182" cy="160" r="6" fill="#33475e"/><circle cx="220" cy="160" r="6" fill="#33475e"/>'+
+      '<ellipse cx="201" cy="192" rx="10" ry="7" fill="#33475e"/>'+
+      '<circle cx="120" cy="90" r="5" fill="#ffffff"/><circle cx="290" cy="80" r="5" fill="#ffffff"/><circle cx="200" cy="46" r="5" fill="#ffffff"/>';
+  } else if(kind === "reindeer"){
+    body = sun+trees+
+      '<ellipse cx="200" cy="215" rx="82" ry="52" fill="#a9744f"/>'+
+      '<circle cx="272" cy="150" r="42" fill="#b9835c"/>'+
+      '<path d="M250 116 Q232 76 208 66 M244 92 Q226 88 216 74 M292 116 Q310 76 334 66 M298 92 Q316 88 326 74" stroke="#7a5233" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+      '<circle cx="260" cy="144" r="6" fill="#33475e"/><ellipse cx="306" cy="162" rx="12" ry="9" fill="#e05252"/>'+
+      '<rect x="148" y="252" width="16" height="42" rx="7" fill="#8a5a3b"/><rect x="232" y="252" width="16" height="42" rx="7" fill="#8a5a3b"/>'+
+      '<circle cx="200" cy="205" r="9" fill="#f7d774"/>';
+  } else if(kind === "swan"){
+    body = sun+'<rect y="190" width="400" height="110" fill="#9fd0ea"/>'+
+      '<ellipse cx="110" cy="238" rx="70" ry="10" fill="#bfe2f2"/><ellipse cx="300" cy="262" rx="80" ry="10" fill="#bfe2f2"/>'+
+      '<ellipse cx="195" cy="218" rx="86" ry="42" fill="#ffffff"/>'+
+      '<path d="M262 205 Q300 160 272 112 Q258 90 282 84" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>'+
+      '<circle cx="288" cy="84" r="17" fill="#ffffff"/><polygon points="302,78 332,88 302,96" fill="#f2a230"/>'+
+      '<circle cx="292" cy="80" r="4" fill="#33475e"/>'+
+      '<path d="M140 205 Q195 178 248 205 Q195 226 140 205Z" fill="#e8f2f8"/>';
+  } else if(kind === "sauna"){
+    body = sun+trees+
+      '<rect x="118" y="150" width="164" height="112" fill="#b9835c"/>'+
+      '<polygon points="100,152 200,84 300,152" fill="#8a5a3b"/>'+
+      '<rect x="182" y="198" width="40" height="64" fill="#7a5233"/>'+
+      '<rect x="136" y="176" width="32" height="32" fill="#fdf0d3"/><rect x="234" y="176" width="32" height="32" fill="#fdf0d3"/>'+
+      '<rect x="248" y="92" width="20" height="42" fill="#9c9c9c"/>'+
+      '<circle cx="258" cy="72" r="13" fill="#ffffff" opacity=".85"/><circle cx="272" cy="48" r="17" fill="#ffffff" opacity=".7"/>'+
+      '<circle cx="322" cy="252" r="16" fill="#7fb8dd"/><circle cx="78" cy="252" r="13" fill="#7fb8dd"/>';
+  } else if(kind === "berry"){
+    body = sun+
+      '<polygon points="20,240 62,110 104,240" fill="#356b4f"/><polygon points="300,240 342,104 384,240" fill="#3f7d5c"/>'+
+      '<circle cx="150" cy="218" r="52" fill="#4c8a5f"/><circle cx="248" cy="224" r="46" fill="#579a6a"/>'+
+      '<circle cx="128" cy="200" r="10" fill="#5b6fc0"/><circle cx="162" cy="228" r="10" fill="#5b6fc0"/>'+
+      '<circle cx="146" cy="244" r="10" fill="#e05252"/><circle cx="238" cy="206" r="10" fill="#e05252"/>'+
+      '<circle cx="266" cy="236" r="10" fill="#5b6fc0"/><circle cx="222" cy="244" r="10" fill="#e05252"/>'+
+      '<path d="M176 262 h48 l-7 34 h-34Z" fill="#c98d54"/><path d="M178 262 Q200 232 222 262" fill="none" stroke="#a9744f" stroke-width="7"/>';
+  } else if(kind === "school"){
+    body = sun+
+      '<rect x="96" y="128" width="208" height="134" fill="#f3d9a4"/>'+
+      '<polygon points="80,130 200,66 320,130" fill="#c65b4a"/>'+
+      '<rect x="182" y="196" width="38" height="66" fill="#7a5233"/>'+
+      '<rect x="118" y="156" width="36" height="36" fill="#cfe7f5"/><rect x="248" y="156" width="36" height="36" fill="#cfe7f5"/>'+
+      '<circle cx="200" cy="108" r="17" fill="#ffffff"/><path d="M200 96 v12 l9 6" stroke="#33475e" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+      '<rect x="316" y="216" width="44" height="52" rx="14" fill="#e8734a"/><rect x="328" y="202" width="20" height="18" rx="8" fill="#c65b4a"/>';
+  }
+  return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">'+sky+ground+body+'</svg>';
+}
+
+var STORIES = [
+  {id:"nora", kind:"nora",
+   title:{ar:"نورا والشفق القطبي", en:"Nora and the northern lights"},
+   pages:{ar:STORY.ar, en:STORY.en}},
+  {id:"fox", kind:"fox",
+   title:{ar:"الثعلب والثلج الأول", en:"The fox and the first snow"},
+   pages:{
+     ar:["في صباح بارد، استيقظ الثعلب الصغير فوجد الغابة بيضاء كلها. قال بدهشة: «من لوّن الأشجار؟»",
+         "لمس الثلج بأنفه فوجده باردًا وناعمًا. قفز الثعلب هنا وهناك، وترك آثار أقدام صغيرة خلفه.",
+         "صنع الثعلب كرة ثلج ودحرجها حتى كبرت، ثم وضع فوقها كرة أصغر. صار لديه صديق ثلجي يبتسم له.",
+         "في المساء عاد الثعلب إلى جحره الدافئ وهو يقول: «الثلج جميل، وغدًا ألعب مع صديقي من جديد». ❄️"],
+     en:["On a cold morning, the little fox woke up and found the whole forest white. “Who painted the trees?” he wondered.",
+         "He touched the snow with his nose. It was cold and soft. The fox jumped here and there, leaving little footprints behind him.",
+         "The fox made a snowball and rolled it until it grew big, then put a smaller ball on top. Now he had a snow friend smiling at him.",
+         "In the evening, the fox went back to his warm den, saying: “Snow is beautiful. Tomorrow I will play with my friend again.” ❄️"]}},
+  {id:"reindeer", kind:"reindeer",
+   title:{ar:"الرنّة اللطيفة", en:"The kind reindeer"},
+   pages:{
+     ar:["في غابة لابلاند، عاشت رنّة لطيفة اسمها لومي. كانت تساعد كل من يقابلها في الطريق.",
+         "ذات يوم وجدت أرنبًا صغيرًا تائهًا في الثلج، فحملته على ظهرها بلطف وأوصلته إلى أمه.",
+         "ثم ساعدت العصافير الجائعة، فهزّت شجرة صغيرة حتى تساقطت الحبوب على الثلج وأكلت العصافير بسعادة.",
+         "قال الجميع: «شكرًا يا لومي!» ابتسمت الرنّة وقالت: «مساعدة الأصدقاء تجعل قلبي دافئًا». 🦌"],
+     en:["In a Lapland forest lived a kind reindeer named Lumi. She helped everyone she met on her way.",
+         "One day she found a little rabbit lost in the snow, so she carried it gently on her back and took it to its mother.",
+         "Then she helped the hungry birds: she shook a small tree until seeds fell on the snow, and the birds ate happily.",
+         "Everyone said: “Thank you, Lumi!” The reindeer smiled and said: “Helping friends makes my heart warm.” 🦌"]}},
+  {id:"swan", kind:"swan",
+   title:{ar:"بجعة البحيرة", en:"The lake swan"},
+   pages:{
+     ar:["في بحيرة هادئة في فنلندا، عاشت بجعة بيضاء جميلة تسبح كل صباح مع صغارها الرماديين.",
+         "كان أصغر الصغار خائفًا من الماء العميق. قالت الأم بلطف: «ابقَ قربي، وسنسبح ببطء معًا».",
+         "سبح الصغير خلف أمه خطوة خطوة، واكتشف أن الماء لطيف وأن الأسماك الصغيرة تلمع تحت الشمس.",
+         "في المساء نام الصغار تحت جناحي أمهم الدافئين، وحلم الصغير بأنه يسبح بشجاعة في البحيرة الكبيرة. 🦢"],
+     en:["On a quiet lake in Finland lived a beautiful white swan who swam every morning with her grey cygnets.",
+         "The smallest cygnet was afraid of the deep water. His mother said gently: “Stay close to me, and we will swim slowly together.”",
+         "The little one swam behind his mother step by step, and discovered that the water was kind and the little fish shone under the sun.",
+         "In the evening, the cygnets slept under their mother's warm wings, and the little one dreamed he was swimming bravely in the big lake. 🦢"]}},
+  {id:"sauna", kind:"sauna",
+   title:{ar:"يوم الساونا", en:"Sauna day"},
+   pages:{
+     ar:["يوم السبت هو يوم الساونا في بيت نورا. ساعدت نورا جدتها في حمل المناشف النظيفة إلى الكوخ الخشبي الصغير.",
+         "داخل الساونا كان الجو دافئًا ورائحة الخشب جميلة. جلست نورا بهدوء وشربت الماء لأن جسمها يحتاج إلى الماء.",
+         "بعد الساونا خرجت نورا إلى الهواء البارد، فشعرت بالانتعاش وضحكت وهي ترى بخار أنفاسها في الهواء.",
+         "ثم لبست ملابس نظيفة وشربت عصير التوت مع جدتها. قالت نورا: «أحب يوم الساونا». 🌿"],
+     en:["Saturday is sauna day at Nora's home. Nora helped her grandmother carry clean towels to the little wooden cabin.",
+         "Inside the sauna it was warm and the wood smelled lovely. Nora sat quietly and drank water, because her body needs water.",
+         "After the sauna, Nora went out into the cold air. She felt fresh and laughed when she saw the steam of her breath in the air.",
+         "Then she put on clean clothes and drank berry juice with her grandmother. Nora said: “I love sauna day.” 🌿"]}},
+  {id:"berry", kind:"berry",
+   title:{ar:"غابة التوت", en:"The berry forest"},
+   pages:{
+     ar:["في صيف فنلندا الطويل، ذهبت نورا مع أمها إلى الغابة لقطف التوت الأزرق والتوت الأحمر.",
+         "علّمتها أمها: «نقطف بهدوء، ونترك بعض التوت للعصافير والدببة أيضًا».",
+         "ملأت نورا سلتها الصغيرة، وتلوّنت أصابعها بالأزرق، فضحكت أمها وقالت: «أصابع التوت!»",
+         "في البيت صنعتا فطيرة توت لذيذة وتقاسمتاها مع الجيران. كان طعمها مثل الصيف تمامًا. 🫐"],
+     en:["In Finland's long summer, Nora went to the forest with her mother to pick blueberries and lingonberries.",
+         "Her mother taught her: “We pick gently, and we leave some berries for the birds and the bears too.”",
+         "Nora filled her little basket, and her fingers turned blue. Her mother laughed and said: “Berry fingers!”",
+         "At home they made a delicious berry pie and shared it with the neighbours. It tasted just like summer. 🫐"]}},
+  {id:"school", kind:"school",
+   title:{ar:"أول يوم في المدرسة", en:"First day at school"},
+   pages:{
+     ar:["في أول يوم في المدرسة، حملت نورا حقيبتها الجديدة وشعرت بقلبها يدق بسرعة. كانت متحمسة وخائفة قليلًا.",
+         "استقبلتها المعلمة بابتسامة وقالت: «أهلًا بك يا نورا!» ثم جلست بجانب طفلة اسمها آينو.",
+         "في الاستراحة لعبت نورا وآينو في الساحة، وتعلّمت نورا كلمة فنلندية جديدة: «ystävä» وتعني صديق.",
+         "عندما عادت إلى البيت قالت لأمها بسعادة: «المدرسة جميلة، وصار عندي صديقة جديدة!» 🎒"],
+     en:["On her first day at school, Nora carried her new backpack and felt her heart beating fast. She was excited and a little nervous.",
+         "The teacher welcomed her with a smile and said: “Welcome, Nora!” Then she sat next to a girl named Aino.",
+         "At break time, Nora and Aino played in the yard, and Nora learned a new Finnish word: “ystävä”, which means friend.",
+         "When she came home, she told her mother happily: “School is lovely, and now I have a new friend!” 🎒"]}}
+];
+var selStory = 0, storyPage = 0;
+function renderStory(){
+  el("storyLib").innerHTML = STORIES.map(function(st,i){
+    var pic = st.kind === "nora"
+      ? '<img src="assets/5ff4479e7af4.webp" alt="">'
+      : sceneSvg(st.kind);
+    return '<button type="button" class="story-tile'+(i===selStory?" sel":"")+'" data-s="'+i+'">'+pic+
+      '<b>'+st.title[lang]+'</b><small dir="ltr">'+st.pages[lang].length+'</small> <small>'+t("pagesWord")+'</small></button>';
+  }).join("");
+  el("storyLib").querySelectorAll(".story-tile").forEach(function(b){
+    b.addEventListener("click", function(){
+      selStory = parseInt(b.getAttribute("data-s"),10);
+      storyPage = 0;
+      renderStory();
+      el("storyScene").scrollIntoView({behavior: motionOn ? "smooth" : "auto", block:"start"});
+    });
+  });
+  var st = STORIES[selStory];
+  if(st.kind === "nora"){
+    el("storyScene").innerHTML = '<img src="assets/5ff4479e7af4.webp" alt="" id="storyImg" style="display:block;width:100%;height:260px;object-fit:cover">';
+    el("storyImg").style.objectPosition = STORY_POS[storyPage % STORY_POS.length];
+  } else {
+    el("storyScene").innerHTML = sceneSvg(st.kind);
+  }
+  el("storyName").textContent = st.title[lang];
+  el("storyText").textContent = st.pages[lang][storyPage];
+  el("storyDots").innerHTML = st.pages[lang].map(function(_,i){
+    return '<i class="'+(i===storyPage?"on":"")+'"></i>';
+  }).join("");
+  el("storyPrev").textContent = (lang==="ar" ? "→ " : "← ") + t("prev");
+  el("storyNext").textContent = storyPage === st.pages[lang].length-1
+    ? t("storyEnd") : t("next") + (lang==="ar" ? " ←" : " →");
+  el("storyPrev").style.visibility = storyPage===0 ? "hidden" : "visible";
+}
+el("storyPrev").addEventListener("click", function(){ if(storyPage>0){ storyPage--; renderStory(); } });
+el("storyNext").addEventListener("click", function(){
+  if(storyPage < STORIES[selStory].pages[lang].length-1){ storyPage++; renderStory(); }
+  else { storyPage = 0; renderStory(); }
+});
+
+
+/* ---------- Calm: breathing ---------- */
+var breathTimer = null, breathPhaseIdx = 0;
+var BREATH = [["breatheIn",4000,1.35],["breatheHold",2000,1.35],["breatheOut",4000,1.0]];
+function breathStep(){
+  var phase = BREATH[breathPhaseIdx % BREATH.length];
+  el("breathPhase").textContent = t(phase[0]);
+  var circle = el("breathCircle");
+  circle.style.transitionDuration = motionOn ? (phase[1]/1000)+"s" : "0s";
+  circle.style.transform = motionOn ? "scale("+phase[2]+")" : "scale(1)";
+  breathPhaseIdx++;
+  breathTimer = setTimeout(breathStep, phase[1]);
+}
+function stopBreathing(){
+  if(breathTimer){ clearTimeout(breathTimer); breathTimer = null; }
+  el("breathCircle").style.transform = "scale(1)";
+  el("breathPhase").textContent = t("breathReady");
+  el("breathBtn").textContent = "🌙 " + t("breathStart");
+}
+el("breathBtn").addEventListener("click", function(){
+  if(breathTimer){ stopBreathing(); }
+  else {
+    breathPhaseIdx = 0;
+    el("breathBtn").textContent = "⏸ " + t("breathStop");
+    breathStep();
+  }
+});
+
+/* ---------- Calm: focus timer ---------- */
+var focusTotal = 60, focusLeft = 60, focusTimer = null;
+var RING_C = 2 * Math.PI * 82;
+function fmtTime(s){ return Math.floor(s/60) + ":" + ("0"+(s%60)).slice(-2); }
+function renderFocus(){
+  el("focusTime").textContent = fmtTime(focusLeft);
+  var fg = el("ringFg");
+  fg.style.strokeDasharray = RING_C;
+  fg.style.strokeDashoffset = RING_C * (1 - (focusTotal ? focusLeft/focusTotal : 0));
+  var mins = [1,2,5];
+  el("focusChips").innerHTML = mins.map(function(m){
+    return '<button type="button" class="chip" data-min="'+m+'" aria-pressed="'+(focusTotal===m*60)+'">'+
+      m + " " + (m===1 ? t("minute") : t("minutes")) + '</button>';
+  }).join("");
+  el("focusChips").querySelectorAll(".chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      stopFocus();
+      focusTotal = focusLeft = parseInt(b.getAttribute("data-min"),10)*60;
+      el("focusStatus").textContent = "";
+      renderFocus();
+    });
+  });
+  el("focusReset").textContent = "🔄 " + t("focusReset");
+  if(!focusTimer) el("focusBtn").textContent = "▶ " + (focusLeft<focusTotal && focusLeft>0 ? t("focusResume") : t("focusStart"));
+}
+function stopFocus(){
+  if(focusTimer){ clearInterval(focusTimer); focusTimer = null; }
+}
+el("focusBtn").addEventListener("click", function(){
+  if(focusTimer){
+    stopFocus(); renderFocus();
+    return;
+  }
+  if(focusLeft <= 0) focusLeft = focusTotal;
+  el("focusStatus").textContent = "";
+  el("focusBtn").textContent = "⏸ " + t("focusPause");
+  focusTimer = setInterval(function(){
+    focusLeft--;
+    if(focusLeft <= 0){
+      focusLeft = 0; stopFocus();
+      el("focusStatus").textContent = t("focusDone");
+      softChime();
+    }
+    renderFocus();
+    if(focusTimer) el("focusBtn").textContent = "⏸ " + t("focusPause");
+  }, 1000);
+});
+el("focusReset").addEventListener("click", function(){
+  stopFocus(); focusLeft = focusTotal;
+  el("focusStatus").textContent = "";
+  renderFocus();
+});
+
+/* ---------- language & toggles ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(n){
+    n.textContent = t(n.getAttribute("data-i18n"));
+  });
+  el("langToggle").textContent = lang==="ar" ? "English" : "العربية";
+  el("heroImg").alt = lang==="ar"
+    ? "نورا والثعلب ينظران إلى الشفق القطبي فوق بحيرة وبيت خشبي في فنلندا"
+    : "Nora and the fox looking at the northern lights over a lake and a wooden cabin in Finland";
+  renderHome(); renderArabic(); renderFinnish(); renderNumbers();
+  renderMemory(); renderColoring(); renderGames(); renderActivities(); renderStory(); renderGentle(); renderFocus();
+  if(!breathTimer) stopBreathing();
+  updateToggles();
+}
+function updateToggles(){
+  el("soundToggle").textContent = soundOn ? "🔊" : "🔇";
+  el("soundToggle").setAttribute("aria-pressed", soundOn);
+  el("soundToggle").title = soundOn ? t("soundOn") : t("soundOff");
+  el("soundToggle").setAttribute("aria-label", el("soundToggle").title);
+  el("motionToggle").textContent = motionOn ? "🦋" : "🌙";
+  el("motionToggle").setAttribute("aria-pressed", motionOn);
+  el("motionToggle").title = motionOn ? t("motionOn") : t("motionOff");
+  el("motionToggle").setAttribute("aria-label", el("motionToggle").title);
+  document.body.classList.toggle("no-motion", !motionOn);
+}
+el("langToggle").addEventListener("click", function(){
+  lang = lang==="ar" ? "en" : "ar";
+  applyLang();
+});
+el("soundToggle").addEventListener("click", function(){
+  soundOn = !soundOn;
+  if(!soundOn) player.pause();
+  updateToggles();
+});
+el("motionToggle").addEventListener("click", function(){
+  motionOn = !motionOn;
+  if(!motionOn) el("breathCircle").style.transform = "scale(1)";
+  updateToggles();
+});
+
+applyLang();
+</script>
+</body>
+</html>
