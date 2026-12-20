@@ -384,6 +384,76 @@ body.no-motion *,body.no-motion *::before,body.no-motion *::after{transition:non
     </div>
   </section>
 
+<!-- FOCUS & CALM GAMES (autism / focus / ADHD friendly) -->
+<style>
+.focus-banner{display:block;width:100%;margin:16px 0;padding:20px;border:0;border-radius:24px;background:linear-gradient(135deg,#bfe3dd,#d9e8f5);color:#173a4d;font:inherit;font-weight:800;font-size:22px;cursor:pointer;text-align:center;line-height:1.5}
+.focus-banner small{display:block;font-size:16px;font-weight:700;color:#3d5a6b}
+.fx-card{background:var(--card,#fff);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(20,43,69,.08)}
+.fx-card h3{margin:0 0 4px;font-size:24px}.fx-card p{margin:0 0 14px;color:var(--muted,#5a6b7a);font-weight:700}
+.fx-btn{min-height:64px;padding:14px 22px;border:0;border-radius:18px;background:#1b8a7d;color:#fff;font:inherit;font-weight:800;font-size:19px;cursor:pointer}
+.fx-btn.alt{background:#e7f0f4;color:#173a4d}
+.fx-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.fx-status{text-align:center;font-weight:800;font-size:19px;min-height:28px;margin-top:12px}
+#fxDotArea{position:relative;height:300px;border-radius:20px;background:#eef6f3;overflow:hidden}
+#fxDot{position:absolute;width:84px;height:84px;border-radius:50%;border:0;background:#7fc8bc;cursor:pointer;font-size:36px;transition:left 1.6s ease,top 1.6s ease;left:40%;top:36%}
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:480px;margin:0 auto}
+.fx-cell{min-height:92px;border:3px solid #d7e4ea;border-radius:20px;background:#fbfdfe;font:inherit;font-size:44px;cursor:pointer;color:#173a4d}
+.fx-cell.done{border-color:#1b8a7d;background:#e2f2ee;opacity:.75}
+.fx-cell small{display:block;font-size:16px;font-weight:800}
+.fx-routine{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:520px;margin:0 auto}
+@media(min-width:700px){.fx-routine{grid-template-columns:repeat(3,1fr)}}
+#fxSensory{height:240px;border-radius:20px;background:linear-gradient(135deg,#cfe8e2,#dbe9f6);transition:background 2s ease;display:flex;align-items:center;justify-content:center;font-size:64px}
+.fx-colors{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.fx-colors button{width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.18);cursor:pointer}
+body.no-motion #fxDot,body.no-motion #fxSensory{transition:none}
+@media(prefers-reduced-motion:reduce){#fxDot,#fxSensory{transition:none}}
+</style>
+<section class="view" id="view-focus">
+  <div class="view-head">
+    <button class="back-btn" type="button" onclick="show('home')">🏠 رجوع · Takaisin</button>
+    <div><h2>ألعاب التركيز والهدوء 🧩</h2><p>Keskittymis- ja rauhoittumisleikit — بلا استعجال وبلا أضواء مزعجة · Ei kiirettä, ei välkettä</p></div>
+  </div>
+
+  <div class="fx-card">
+    <h3>اتبع النقطة 👀 · Seuraa pistettä</h3>
+    <p>انظر إلى النقطة واضغط عليها عندما تصل. على مهلك. · Katso pistettä ja napauta sitä rauhassa.</p>
+    <div id="fxDotArea"><button id="fxDot" type="button" aria-label="النقطة · Piste">●</button></div>
+    <p class="fx-status" id="fxDotStatus" aria-live="polite"></p>
+    <div class="fx-row"><button class="fx-btn" id="fxDotBtn" type="button">ابدأ · Aloita</button></div>
+  </div>
+
+  <div class="fx-card">
+    <h3>فرز الأشكال والألوان 🧺 · Lajittele muotoja ja värejä</h3>
+    <p id="fxSortQ"></p>
+    <div class="fx-grid" id="fxSortGrid"></div>
+    <p class="fx-status" id="fxSortStatus" aria-live="polite"></p>
+    <div class="fx-row"><button class="fx-btn alt" id="fxSortAgain" type="button">جولة جديدة · Uusi kierros 🔄</button></div>
+  </div>
+
+  <div class="fx-card">
+    <h3>وجوه المشاعر 😊 · Tunteet</h3>
+    <p id="fxFeelQ"></p>
+    <div class="fx-grid" id="fxFeelGrid" style="grid-template-columns:repeat(2,1fr)"></div>
+    <p class="fx-status" id="fxFeelStatus" aria-live="polite"></p>
+    <div class="fx-row"><button class="fx-btn alt" id="fxFeelAgain" type="button">وجه آخر · Toinen tunne 🔄</button></div>
+  </div>
+
+  <div class="fx-card">
+    <h3>جدول يومي بالصور 🌅 · Päiväjärjestys kuvina</h3>
+    <p>اضغط على كل صورة عندما تنتهي منها، واحدة بعد الأخرى. · Napauta kuvaa, kun olet tehnyt sen.</p>
+    <div class="fx-routine" id="fxRoutine"></div>
+    <p class="fx-status" id="fxRoutineStatus" aria-live="polite"></p>
+    <div class="fx-row"><button class="fx-btn alt" id="fxRoutineAgain" type="button">يوم جديد · Uusi päivä 🔄</button></div>
+  </div>
+
+  <div class="fx-card">
+    <h3>زاوية حسية هادئة 🌈 · Rauhallinen aistinurkka</h3>
+    <p>اختر لونًا هادئًا وتنفّس ببطء. الصوت متوقف، ويمكنك تشغيل نغمة لطيفة إن أردت. · Valitse rauhallinen väri ja hengitä hitaasti. Ääni on pois päältä.</p>
+    <div id="fxSensory">🌿</div>
+    <div class="fx-colors" id="fxColors"></div>
+    <div class="fx-row"><button class="fx-btn alt" id="fxTone" type="button">نغمة لطيفة · Pehmeä ääni 🔈</button></div>
+  </div>
+</section>
   <footer>
     <div data-i18n="footerText"></div>
     <a href="https://finlandawi.fi" target="_blank" rel="noopener" data-i18n="footerLink"></a>
@@ -398,7 +468,7 @@ var STR = {
     back:"رجوع", soundOn:"الصوت يعمل", soundOff:"الصوت متوقف",
     motionOn:"الحركة الهادئة تعمل", motionOff:"الحركة متوقفة",
     parentTitle:"للأهل 🌿",
-    parentText:"تطبيق هادئ للأطفال من 3 إلى 8 سنوات: حروف عربية وكلمات فنلندية بالنطق الصحيح وأرقام وألعاب عدّ وفرز وأحجيات وتتبّع حروف ومشاعر وتلوين و7 قصص قصيرة وأنشطة يومية هادئة وركن للتنفس والتركيز. بلا إعلانات وبلا مؤقّتات ضاغطة، ويمكن إيقاف الصوت والحركة من الأعلى.",
+    parentText:"تطبيق هادئ للأطفال من 3 إلى 8 سنوات: حروف عربية وكلمات فنلندية بالنطق الصحيح وأرقام وألعاب عدّ وفرز وأحجيات وتتبّع حروف ومشاعر وتلوين و7 قصص قصيرة وأنشطة يومية هادئة وركن للتنفس والتركيز وألعاب تركيز وهدوء للتوحد وضعف التركيز وفرط الحركة. بلا إعلانات وبلا مؤقّتات ضاغطة، ويمكن إيقاف الصوت والحركة من الأعلى.",
     footerText:"من فنلنداوي FINLANDawi — للأطفال العرب في فنلندا",
     footerLink:"finlandawi.fi — زوروا مدونة فنلنداوي",
     listen:"استمع", listenAr:"استمع بالعربية", listenFi:"استمع بالفنلندية",
@@ -1693,6 +1763,121 @@ el("motionToggle").addEventListener("click", function(){
 });
 
 applyLang();
+</script>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+var banner=document.createElement("button");
+banner.className="focus-banner";banner.type="button";
+banner.innerHTML="🧩 ألعاب التركيز والهدوء<small>Keskittymis- ja rauhoittumisleikit · للتوحد وضعف التركيز وفرط الحركة — على مهلك</small>";
+banner.addEventListener("click",function(){show("focus");});
+var home=$("view-home"),note=home.querySelector(".parent-note");
+home.insertBefore(banner,note);
+
+var dotTimer=null,dotCount=0,dotPos=[[8,10],[70,12],[40,38],[12,62],[72,60],[42,8]];
+function moveDot(){var p=dotPos[Math.floor(Math.random()*dotPos.length)],d=$("fxDot");d.style.left=p[0]+"%";d.style.top=p[1]+"%";}
+$("fxDotBtn").addEventListener("click",function(){
+  if(dotTimer){clearInterval(dotTimer);dotTimer=null;this.textContent="ابدأ · Aloita";$("fxDotStatus").textContent="توقفنا. أحسنت 🌿 · Hyvin tehty";return;}
+  dotCount=0;$("fxDotStatus").textContent="انظر إلى النقطة… · Katso pistettä…";this.textContent="توقف · Lopeta";
+  moveDot();dotTimer=setInterval(moveDot,3200);
+});
+$("fxDot").addEventListener("click",function(){
+  if(!dotTimer)return;dotCount++;
+  $("fxDotStatus").textContent="أحسنت 🌟 "+dotCount+" · Hyvin tehty";
+  moveDot();clearInterval(dotTimer);dotTimer=setInterval(moveDot,3200);
+});
+
+var shapes=[["●","دائرة","ympyrä"],["■","مربع","neliö"],["▲","مثلث","kolmio"],["★","نجمة","tähti"]];
+var colors=[["#5b8dd9","الزرقاء","siniset"],["#e58aa5","الوردية","vaaleanpunaiset"],["#69b58a","الخضراء","vihreät"],["#e3b959","الصفراء","keltaiset"]];
+var sortTarget=null,sortLeft=0;
+function newSort(){
+  var sh=shapes[Math.floor(Math.random()*shapes.length)],co=colors[Math.floor(Math.random()*colors.length)];
+  sortTarget={shape:sh[0],color:co[0]};sortLeft=0;
+  $("fxSortQ").textContent="اضغط على كل "+sh[1]+" "+co[1]+" · Napauta kaikki "+co[2]+" "+sh[2]+"t";
+  $("fxSortStatus").textContent="";
+  var cells=[],i;
+  for(i=0;i<9;i++){
+    var s=shapes[Math.floor(Math.random()*shapes.length)],c=colors[Math.floor(Math.random()*colors.length)];
+    cells.push([s[0],c[0]]);
+  }
+  cells[0]=[sh[0],co[0]];cells[4]=[sh[0],co[0]];
+  cells.sort(function(){return Math.random()-.5;});
+  var g=$("fxSortGrid");g.innerHTML="";
+  cells.forEach(function(cell){
+    var ok=cell[0]===sh[0]&&cell[1]===co[0];if(ok)sortLeft++;
+    var b=document.createElement("button");b.type="button";b.className="fx-cell";
+    b.textContent=cell[0];b.style.color=cell[1];b.setAttribute("aria-label",cell[0]);
+    b.addEventListener("click",function(){
+      if(b.classList.contains("done"))return;
+      if(ok){b.classList.add("done");b.textContent="✓";sortLeft--;
+        $("fxSortStatus").textContent=sortLeft===0?"رائع! وجدتها كلها 🌟 · Löysit kaikki!":"أحسنت، تابع على مهلك 🌿 · Jatka rauhassa";
+      }else{$("fxSortStatus").textContent="حاول مرة أخرى، على مهلك 🌿 · Yritä uudelleen rauhassa";}
+    });
+    g.appendChild(b);
+  });
+}
+$("fxSortAgain").addEventListener("click",newSort);newSort();
+
+var feels=[["😊","سعيد","iloinen"],["😢","حزين","surullinen"],["😴","نعسان","uninen"],["😌","هادئ","rauhallinen"],["😮","مندهش","yllättynyt"],["🥰","محبوب","rakastettu"]];
+function newFeel(){
+  var target=feels[Math.floor(Math.random()*feels.length)];
+  $("fxFeelQ").textContent="اضغط على الوجه "+target[1]+" · Napauta kasvoja: "+target[2];
+  $("fxFeelStatus").textContent="";
+  var opts=[target];
+  while(opts.length<4){var f=feels[Math.floor(Math.random()*feels.length)];if(opts.indexOf(f)<0)opts.push(f);}
+  opts.sort(function(){return Math.random()-.5;});
+  var g=$("fxFeelGrid");g.innerHTML="";
+  opts.forEach(function(f){
+    var b=document.createElement("button");b.type="button";b.className="fx-cell";
+    b.innerHTML=f[0]+"<small>"+f[1]+" · "+f[2]+"</small>";
+    b.addEventListener("click",function(){
+      if(f===target){b.classList.add("done");$("fxFeelStatus").textContent="أحسنت 🌟 · Hyvin tehty";}
+      else $("fxFeelStatus").textContent="انظر جيدًا وحاول مرة أخرى 🌿 · Katso tarkasti ja yritä uudelleen";
+    });
+    g.appendChild(b);
+  });
+}
+$("fxFeelAgain").addEventListener("click",newFeel);newFeel();
+
+var routine=[["🌅","أستيقظ","Herään"],["🪥","أغسل أسناني","Pesen hampaat"],["🥣","آكل الفطور","Syön aamupalaa"],["👕","ألبس ملابسي","Puen vaatteet"],["🎒","أذهب للعب أو المدرسة","Lähden leikkimään tai kouluun"],["🌙","أنام","Nukun"]];
+function newRoutine(){
+  var g=$("fxRoutine");g.innerHTML="";var done=0;
+  $("fxRoutineStatus").textContent="";
+  routine.forEach(function(r){
+    var b=document.createElement("button");b.type="button";b.className="fx-cell";
+    b.innerHTML=r[0]+"<small>"+r[1]+"<br>"+r[2]+"</small>";
+    b.addEventListener("click",function(){
+      if(b.classList.contains("done"))return;
+      b.classList.add("done");done++;
+      $("fxRoutineStatus").textContent=done===routine.length?"انتهى اليوم، أحسنت 🌙 · Päivä on valmis, hyvin tehty":"أحسنت 🌿 "+done+" / "+routine.length;
+    });
+    g.appendChild(b);
+  });
+}
+$("fxRoutineAgain").addEventListener("click",newRoutine);newRoutine();
+
+var sensoryColors=[["#cfe8e2","#dbe9f6"],["#f6e3d3","#f9eef2"],["#dcead2","#eef6e3"],["#e6ddf2","#dbe9f6"],["#fdf3d8","#f6e3d3"]];
+var cg=$("fxColors");
+sensoryColors.forEach(function(pair){
+  var b=document.createElement("button");b.type="button";
+  b.style.background="linear-gradient(135deg,"+pair[0]+","+pair[1]+")";
+  b.setAttribute("aria-label","لون هادئ · Rauhallinen väri");
+  b.addEventListener("click",function(){$("fxSensory").style.background="linear-gradient(135deg,"+pair[0]+","+pair[1]+")";});
+  cg.appendChild(b);
+});
+var audioCtx=null;
+$("fxTone").addEventListener("click",function(){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=392;o.type="sine";g.gain.value=0.04;
+    o.connect(g);g.connect(audioCtx.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+2.5);
+    o.stop(audioCtx.currentTime+2.6);
+  }catch(e){}
+});
+})();
 </script>
 </body>
 </html>
