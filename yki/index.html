@@ -743,9 +743,25 @@ async function toggleRecord(){
   msg.textContent="جارٍ التسجيل... تكلّم الآن بالفنلندية.";
  }catch(e){msg.textContent="لم نتمكن من استعمال المايكروفون. تحقق من الإذن، أو تكلّم بصوت عالٍ وقارن مع النموذج.";}
 }
+function countCompletion(exam){
+ if(!session||session.counted)return;
+ session.counted=true;
+ const send=()=>{
+  if(window.goatcounter&&window.goatcounter.count){
+   window.goatcounter.count({path:exam?"yki-exam-completed":"yki-training-completed",title:exam?"YKI exam completed":"YKI training completed",event:true,no_session:true});
+   return true;
+  }
+  return false;
+ };
+ if(send())return;
+ let tries=0;
+ const wait=setInterval(()=>{if(send()||++tries>=20)clearInterval(wait);},500);
+}
 function finishSession(){
+ if(!session||session.done)return;
  saveWriting();clearInterval(timerInt);session.done=true;
  const exam=session.mode==="exam";
+ countCompletion(exam);
  if(exam)freeExamDone=true;
  const per={};for(const k in PARTS)per[k]={c:0,t:0};
  const mistakes=[];
