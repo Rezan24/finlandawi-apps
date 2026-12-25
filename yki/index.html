@@ -743,12 +743,15 @@ async function toggleRecord(){
   msg.textContent="جارٍ التسجيل... تكلّم الآن بالفنلندية.";
  }catch(e){msg.textContent="لم نتمكن من استعمال المايكروفون. تحقق من الإذن، أو تكلّم بصوت عالٍ وقارن مع النموذج.";}
 }
-function countCompletion(exam){
+function countCompletion(exam,pct){
  if(!session||session.counted)return;
  session.counted=true;
+ const kind=exam?"exam":"training";
+ const result=pct>=60?"passed":"not-passed";
  const send=()=>{
   if(window.goatcounter&&window.goatcounter.count){
-   window.goatcounter.count({path:exam?"yki-exam-completed":"yki-training-completed",title:exam?"YKI exam completed":"YKI training completed",event:true,no_session:true});
+   window.goatcounter.count({path:"yki-"+kind+"-completed",title:"YKI "+kind+" completed",event:true,no_session:true});
+   window.goatcounter.count({path:"yki-"+kind+"-"+result,title:"YKI "+kind+" "+result,event:true,no_session:true});
    return true;
   }
   return false;
@@ -761,7 +764,6 @@ function finishSession(){
  if(!session||session.done)return;
  saveWriting();clearInterval(timerInt);session.done=true;
  const exam=session.mode==="exam";
- countCompletion(exam);
  if(exam)freeExamDone=true;
  const per={};for(const k in PARTS)per[k]={c:0,t:0};
  const mistakes=[];
@@ -781,6 +783,7 @@ function finishSession(){
  });
  const totC=Object.values(per).reduce((n,p)=>n+p.c,0),totT=Object.values(per).reduce((n,p)=>n+p.t,0);
  const pct=totT?Math.round(totC/totT*100):0;
+ countCompletion(exam,pct);
  const verdict=pct>=80?"ممتاز! أنت قريب جدًا من النجاح. واصل المراجعة.":pct>=60?"جيد! راجع أخطاءك وأعد الامتحان لتتحسن أكثر.":pct>=40?"بداية طيبة. ركّز على الأقسام الضعيفة وتدرّب كل يوم.":"لا تستسلم! ابدأ بالتدريب قسمًا قسمًا ثم أعد الامتحان.";
  let h=`<div class="topbar"><button class="btn ghost" onclick="renderHome()">→ الرئيسية</button><span class="ttl">النتيجة ${exam?"— الامتحان التجريبي":"— التدريب"}</span></div>
  <div class="scorebig"><div class="num">${pct}%</div><p style="margin:6px 0 0;line-height:1.9">${verdict}</p>
